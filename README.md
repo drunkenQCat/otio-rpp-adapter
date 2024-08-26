@@ -1,4 +1,4 @@
-# OpenTimelineIO Plugin Template
+# OTIO RPP Adapter
 
 Welcome to OpenTimelineIO's plugin template repository!  
 This repository serves as a template for writing new adapters, media linkers, 
@@ -6,14 +6,29 @@ hooks or schemadefs that expand OpenTimelineIO through its plugin system.
 It contains boilerplate files and folders to help you write plugins that 
 register properly when installing through pip should you choose to do so.  
 
+# Adapter Feature Matrix
+
+The following features of OTIO are supported by the `fcpx_xml` adapter:
+
+|Feature                  | Support |
+|-------------------------|:-------:|
+|Single Track of Clips    | ✔       |
+|Multiple Video Tracks    | ✔       |
+|Audio Tracks & Clips     | ✔       |
+|Gap/Filler               | ✔       |
+|Markers                  | ✔       |
+|Nesting                  | ✔       |
+|Transitions              | ✖       |
+|Audio/Video Effects      | ✖       |
+|Linear Speed Effects     | ✖       |
+|Fancy Speed Effects      | ✖       |
+|Color Decision List      | ✖       |
+|Image Sequence Reference | ✖       |
+
 ## Licensing
 
 This template repository is licensed under a choice of the 
 [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt)
-or the [MIT License](https://opensource.org/licenses/MIT). If you are cloning 
-this repository, you are welcome to have your code under either of these licenses, 
-or a license that is compatible.
-
 
 # Getting started
 

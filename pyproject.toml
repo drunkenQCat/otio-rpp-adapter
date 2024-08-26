@@ -1,16 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "your-otio-plugin"
+name = "otio-rpp-adapter"
 version = "0.0.1"
 authors = [
-  { name="Example Author", email="author@example.com" },
+  { name="Quantum Cat", email="songjh123123@outlook.com" },
 ]
-description = "A description of your OTIO plugin"
+description = "OpenTimelineIO Reaper project file (.rpp) adapter"
 readme = "README.md"
 requires-python = ">=3.7"
+dependencies = [
+  "rpp >= 0.5",
+  "opentimelineio >= 0.17.0"
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Development Status :: 4 - Beta",
