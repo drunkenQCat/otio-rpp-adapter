@@ -13,8 +13,9 @@ description = "OpenTimelineIO Reaper project file (.rpp) adapter"
 readme = "README.md"
 requires-python = ">=3.7"
 dependencies = [
-  "rpp >= 0.5",
-  "opentimelineio >= 0.17.0"
+  "rpp",
+  "opentimelineio >= 0.17.0",
+  "types-opentimelineio>=0.17.0.1",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -24,20 +25,29 @@ classifiers = [
     "Topic :: Multimedia :: Video :: Display",
     "Topic :: Multimedia :: Video :: Non-Linear Editor",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Natural Language :: English"
 ]
 keywords = ["film", "tv", "editing", "editorial", "edit", "non-linear", "time", "otio", "otio-adapter"]
 
 [project.urls]
-"Homepage" = "https://url/to/your/repo"
-"Bug Tracker" = "https://url/to/your/repo/issues"
+"Homepage" = "https://github.com/drunkenQCat/otio-rpp-adapter"
+"Bug Tracker" = "https://github.com/drunkenQCat/otio-rpp-adapter/issues"
 
 [project.entry-points."opentimelineio.plugins"]
-your_otio_plugin = "your_otio_plugin"
+otio_rpp_adapter = "otio_rpp_adapter"
 
 [tool.hatch.build.targets.sdist]
 # Ensure the sdist includes a setup.py for older pip versions
 support-legacy = true
 exclude = [".github"]
+
+[tool.uv.sources]
+rpp = { git = "https://github.com/drunkenQCat/rpp.git", branch = "master" }
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.4",
+    "pytest-cov>=4.1.0",
+]
