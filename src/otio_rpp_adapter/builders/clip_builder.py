@@ -77,12 +77,30 @@ def create_clip(
     """
     clip = otio.schema.Clip(name=item_data.name)
 
+    # Calculate source_range duration
+    # For crossfade regions, subtract fade length from duration
+    duration = item_data.length
+    
+    # Subtract fade out length if present (for crossfade)
+    if item_data.fade_out and item_data.fade_out.get("Enabled"):
+        fade_out_len = item_data.fade_out.get("EndLen", 0)
+        duration = duration - fade_out_len
+    
+    # Subtract fade in length if present (for crossfade)
+    if item_data.fade_in and item_data.fade_in.get("Enabled"):
+        fade_in_len = item_data.fade_in.get("StartLen", 0)
+        duration = duration - fade_in_len
+    
+    # Ensure duration is not negative
+    duration = max(0, duration)
+    
     # Set source_range (the portion of the media used)
+    # start_time = SOFFS × frame_rate (source offset in frames)
     clip.source_range = otio.opentime.TimeRange(
         start_time=otio.opentime.RationalTime(
             item_data.source_offset * frame_rate, frame_rate
         ),
-        duration=otio.opentime.RationalTime(item_data.length * frame_rate, frame_rate),
+        duration=otio.opentime.RationalTime(duration * frame_rate, frame_rate),
     )
 
     # Set media reference
