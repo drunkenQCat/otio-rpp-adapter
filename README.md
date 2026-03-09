@@ -1,224 +1,263 @@
-# OTIO RPP Adapter
+# otio-rpp-adapter
 
-Welcome to OpenTimelineIO's plugin template repository!  
-This repository serves as a template for writing new adapters, media linkers, 
-hooks or schemadefs that expand OpenTimelineIO through its plugin system.
-It contains boilerplate files and folders to help you write plugins that 
-register properly when installing through pip should you choose to do so.  
+[![Tests](https://github.com/drunkenQCat/otio-rpp-adapter/actions/workflows/ci.yaml/badge.svg)](https://github.com/drunkenQCat/otio-rpp-adapter/actions/workflows/ci.yaml)
+[![Python Version](https://img.shields.io/badge/python-3.7%2B-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE.md)
 
-# Adapter Feature Matrix
+OpenTimelineIO (OTIO) adapter for Reaper project files (.rpp).
 
-The following features of OTIO are supported by the `fcpx_xml` adapter:
+This adapter enables interoperability between [Reaper](https://www.reaper.fm/) (a digital audio workstation by Cockos) and the OpenTimelineIO ecosystem, facilitating audio post-production workflows and pipeline integration.
 
-|Feature                  | Support |
-|-------------------------|:-------:|
-|Single Track of Clips    | ✔       |
-|Multiple Video Tracks    | ✔       |
-|Audio Tracks & Clips     | ✔       |
-|Gap/Filler               | ✔       |
-|Markers                  | ✔       |
-|Nesting                  | ✔       |
-|Transitions              | ✖       |
-|Audio/Video Effects      | ✖       |
-|Linear Speed Effects     | ✖       |
-|Fancy Speed Effects      | ✖       |
-|Color Decision List      | ✖       |
-|Image Sequence Reference | ✖       |
+## Features
 
-## Licensing
+- **Read RPP Files**: Parse Reaper project files and convert them to OTIO timelines
+- **DaVinci Resolve Compatibility**: Generates Resolve-compatible OTIO with standard video effects and Fairlight audio effects
+- **Track Conversion**: Converts Reaper tracks to OTIO tracks (both video and audio)
+- **Clip Support**: Extracts clip timing, media references, and metadata
+- **Fade Handling**: Parses FADEIN/FADEOUT parameters and maps them to Resolve Video Faders
+- **Gap Detection**: Automatically creates gaps between non-contiguous clips
+- **Windows Path Support**: Handles Windows-style paths with backslashes
 
-This template repository is licensed under a choice of the 
-[Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt)
+## Installation
 
-# Getting started
+### Requirements
 
-To get started, just push the green **"Use this template"** button at the top right 
-of the repository listing. A dialog will appear where you enter the name and
-location of your new repository.  
-Please consider following the suggested 
-[naming convention](#Suggested-naming-convention) below.  
-Sticking to a naming convention makes it easy for others to spot an 
-OTIO plugin and understand what it does when browsing PyPi or GitHub
-should you choose to share your plugin.
+- Python >= 3.7
+- OpenTimelineIO >= 0.17.0
+- rpp >= 0.5
 
-Once your new plugin repository is created you should be all set to begin 
-writing your plugin.  
-Please take a look at the notes in the 
-[default folder structure](#Default-folder-structure) section for a few tips.
+### Using uv (Recommended)
 
-Please also consult with the OpenTimelineIO [documentation](https://opentimelineio.readthedocs.io/en/latest/index.html)
-for more information about OpenTimelineIO in general and  
-[here](https://opentimelineio.readthedocs.io/en/latest/tutorials/write-an-adapter.html) for documentation about **adapters**  
-[here](https://opentimelineio.readthedocs.io/en/latest/tutorials/write-a-media-linker.html) for documentation about **media linkers**  
-[here](https://opentimelineio.readthedocs.io/en/latest/tutorials/write-a-hookscript.html) for documentation about **hooks**  
-[here](https://opentimelineio.readthedocs.io/en/latest/tutorials/write-a-schemadef.html) for documentation about **shemadefs**  
+```bash
+# Clone the repository
+git clone https://github.com/drunkenQCat/otio-rpp-adapter.git
+cd otio-rpp-adapter
 
-Good luck and happy coding!
+# Install with uv
+uv sync
 
-
-## Suggested naming convention
-
-We recommend naming your cloned repository and package name after the 
-following convention:
-
-* Repository and uploaded package name (using hyphens):
-`otio-<dialect>[-<plugintype>]`
-* Python package name (using underscores): `otio_<dialect>_<plugintype>`
-
-
-| Key          | Required | Notes                                                                                                                                                                                                          |
-|:-------------|:--------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `dialect`    |   True   | The filetype, language, application etc. you're adding support for                                                                                                                                             |
-| `plugintype` |  False   | `adapter`, `medialinker`, `hook`, `scemadef` etc.<br>If your plugin contains several of the mentioned components you may omit the<br>plugintype given that the dialect key covers the intention of the plugin. |
-
-Examples:
-* `otio-playlist-adapter` (read or write playlist files)
-* `otio-git-hook` (a hook that commits otio file to git after writing)
-* `otio-ffmpeg-medialinker` (link media references using FFmpeg)
-* `otio-videofx-shemadef` (adds some video effects schema)
-* `otio-mxf` (complex plugin to read, write and link MXF files)
-
-
-## Default folder structure
-Below is the included file and folder tree that comes with the plugin template.
-  
-```
-├── LICENSE-APACHE-20
-├── LICENSE.md
-├── LICENSE-MIT
-├── pyproject.toml
-├── README.md
-├── src
-│   └── your_otio_plugin
-│       ├── adapters
-│       │   ├── __init__.py
-│       │   ├── my_adapter.py
-│       ├── hooks
-│       │   ├── __init__.py
-│       │   ├── my_hook.py
-│       ├── __init__.py
-│       ├── operations
-│       │   ├── __init__.py
-│       │   ├── my_media_linker.py
-│       ├── plugin_manifest.json
-│       └── schemadefs
-│           ├── __init__.py
-│           ├── my_schemadef.py
-├── tests
-    └── test_my_plugin.py
+# Install in development mode
+uv pip install -e .
 ```
 
-### Reorganizing the folder structure to suite your plugin
-You're free to rename, remove or restructure the files and folders to best suite 
-your plugin. Simple adapters may not need a deep folder structure (see [example](#simplified-folder-structure) below).  
-Just make sure the `plugin_manifest.json` file is kept and that the contents 
-inside it reflect your choices. This makes sure OpenTimelineIO's plugin system 
-loads your plugin properly.
+### Using pip
 
-> **TIP!** Make sure to add a descriptive docstring at the top of your plugin files, so they 
-register properly and inform users of what they do.
-
-#### Simplified folder structure
-Example of a simple adapter plugin. Notice how we removed the "adapters" folder.
-```
-|── LICENSE
-├── src
-│   └── your_otio_adapter
-│       ├── __init__.py
-│       ├── plugin_manifest.json  # Required
-│       ├── my_adapter.py
-├── README.md
-├── pyproject.toml
-├── tests
-    └── test_my_adapter.py
+```bash
+pip install otio-rpp-adapter
 ```
 
-And the manifest file:
-``` json
-{
-    "OTIO_SCHEMA" : "PluginManifest.1",
-    "adapters" : [
-        {
-            "OTIO_SCHEMA" : "Adapter.1",
-            "name" : "my_adapter",
-            "execution_scope" : "in process",
-            "filepath" : "my_adapter.py",
-            "suffixes" : ["xyz"]
-        }
-    ]
-}
+## Usage
+
+### Command Line
+
+Convert an RPP file to OTIO:
+
+```bash
+# Using otioconvert
+otioconvert -i input.rpp -o output.otio
+
+# Using Python
+python -c "import opentimelineio as otio; otio.adapters.read_from_file('input.rpp', 'rpp_adapter').write_to_file('output.otio')"
 ```
 
-## Testing your plugin during development
+### Python API
+
+```python
+import opentimelineio as otio
+
+# Read RPP file
+timeline = otio.adapters.read_from_file("project.rpp", "rpp_adapter")
+
+# Access tracks
+for track in timeline.tracks:
+    print(f"Track: {track.name} ({track.kind})")
+    for item in track:
+        if isinstance(item, otio.schema.Clip):
+            print(f"  Clip: {item.name}")
+
+# Write to OTIO file
+timeline.write_to_file("output.otio")
 ```
-# In the root folder of the repo
-pip install -e .
 
-# Check if plugin installed correctly
-otiopluginfo myadapter
+### Reading from String
 
-# Test an adapter for instance
-otioconvert -i some_timeline.otio -o some_timeline.ext
+```python
+import opentimelineio as otio
+
+rpp_content = """<REAPER_PROJECT 0.1 "7.00" 1234567890
+  <TRACK {AAAAAAAA-0000-0000-0000-000000000000}
+    NAME "My Track"
+    <ITEM
+      POSITION 0
+      LENGTH 5.0
+      NAME "clip.mp4"
+      <SOURCE VIDEO
+        FILE "clip.mp4"
+      >
+    >
+  >
+>"""
+
+timeline = otio.adapters.read_from_string(rpp_content, "rpp_adapter")
 ```
 
+## Project Structure
 
-### Build your package locally
-You might want to build your package locally to check that everything is behaving
-the way you intended.  
-To do so, simply run `python -m build` in the root of your repo.  
-This will by default produce wheel and source packages in a "dist" folder.
->**NOTE!** You might need to add the "build" package to your virtualenv (`pip install build`).
-
-For more info on building packages, please refer to the python's 
-[packaging](https://packaging.python.org/en/latest/overview/) guide 
-and/or the [build](https://pypa-build.readthedocs.io/en/stable/) documentation.
-
-
-## Unit tests
-
-It's always a good idea to write unit tests for you code.
-Please provide tests that run against supported versions of python and 
-OpenTimelineIO.
-
-
-## Github Actions
-
-A set of simple automation scripts are available in the `.github/workflows` folder.
-* `ci.yaml` - runs unit tests
-* `create_draft_release` - when a tag is pushed, it creates a draft for a release
-* `deploy_package.yaml` - simple packing an publishing of a plugin package. 
-  Make sure you have a valid token for your PyPi user added to your repos 
-  [secrets](https://docs.github.com/es/actions/reference/encrypted-secrets).
-
-
-## Upload to PyPi
-
-Should you want to release your package to the world and let others reap the 
-fruits of your labor, an example "pyproject.toml" is provided which should guide you 
-on the way towards publishing your plugin on PyPi.
-There's also a sample github-action provided to help automate the process.
-
-Manual steps for creating a simple package and upload to (test)PyPi:
 ```
-# Requires "build" and "twine" package installed in your virtualenv 
-python -m build
-twine upload --repository testpypi dist/*
+otio-rpp-adapter/
+├── src/otio_rpp_adapter/       # Main package
+│   ├── __init__.py             # Package initialization
+│   ├── rpp_adapter.py          # Adapter entry point
+│   ├── plugin_manifest.json    # OTIO plugin registration
+│   ├── config.py               # Configuration constants
+│   ├── utils.py                # Utility functions
+│   ├── models/                 # Data models
+│   │   ├── item_data.py        # ItemData dataclass
+│   │   └── source_info.py      # SourceTypeInfo dataclass
+│   ├── parsers/                # RPP parsing
+│   │   ├── item_parser.py      # Item element parser
+│   │   └── source_parser.py    # Source element parser
+│   ├── builders/               # OTIO object builders
+│   │   ├── clip_builder.py     # Clip and Gap creation
+│   │   ├── track_builder.py    # Track conversion
+│   │   └── timeline_builder.py # Timeline assembly
+│   └── effects/                # Resolve compatibility
+│       ├── constants.py        # Effect definitions
+│       ├── factories.py        # Effect creation
+│       ├── fades.py            # Fade handling
+│       └── metadata.py         # Metadata factories
+├── tests/                      # Test suite
+│   ├── sample_data/            # Test fixtures
+│   └── test_*.py               # Unit tests
+├── pyproject.toml              # Project configuration
+└── README.md                   # This file
 ```
-Please check out python's [docs](https://packaging.python.org/en/latest/overview/) 
-for more detailed descriptions on packaging. 
 
+## Development
 
-## Let us know about your plugin
-If you release your plugin to the public please let us know about it, so we can 
-add it to our [list](https://github.com/PixarAnimationStudios/OpenTimelineIO/wiki/Tools-and-Projects-Using-OpenTimelineIO) 
-of known plugins.
+### Setup Development Environment
 
+```bash
+# Clone the repository
+git clone https://github.com/drunkenQCat/otio-rpp-adapter.git
+cd otio-rpp-adapter
 
-## Contributions
+# Install with development dependencies
+uv sync
 
-If you have any suggested changes to the template repository itself, 
-please provide them via [pull request](../../pulls) or [create an issue](../../issues) as appropriate. 
+# Install pre-commit hooks (optional)
+uv run pre-commit install
+```
 
-All contributions back to the template repository must align with the contribution
-[guidelines](https://opentimelineio.readthedocs.io/en/latest/tutorials/contributing.html) 
-of the OpenTimelineIO project.
+### Running Tests
+
+```bash
+# Run all tests
+uv run pytest
+
+# Run with verbose output
+uv run pytest -v
+
+# Run with coverage
+uv run pytest --cov=otio_rpp_adapter
+
+# Run specific test file
+uv run pytest tests/test_fade_effects.py -v
+```
+
+### Code Style
+
+This project uses [ruff](https://github.com/astral-sh/ruff) for linting and formatting:
+
+```bash
+# Check code style
+uv run ruff check src/
+
+# Auto-fix issues
+uv run ruff check src/ --fix
+
+# Format code
+uv run ruff format src/
+```
+
+### Type Checking
+
+```bash
+uv run pyright src/
+```
+
+## Architecture
+
+### Data Flow
+
+```
+RPP File → rpp library → RPP Elements → Parsers → Models → Builders → OTIO Timeline
+```
+
+### Key Components
+
+1. **Parsers** (`parsers/`): Extract data from RPP elements into dataclasses
+2. **Models** (`models/`): Type-safe data representations of RPP items
+3. **Builders** (`builders/`): Convert models to OTIO objects
+4. **Effects** (`effects/`): Create Resolve-compatible effects and metadata
+
+### DaVinci Resolve Compatibility
+
+The adapter generates OTIO files compatible with DaVinci Resolve by:
+
+- Adding 7 standard video effects (Transform, Cropping, Dynamic Zoom, etc.)
+- Adding Fairlight audio effects for audio tracks
+- Mapping RPP fade parameters to Video Faders effect
+- Preserving Resolve_OTIO metadata namespace
+
+## Supported RPP Features
+
+| Feature | Status | Notes |
+|---------|--------|-------|
+| TRACK elements | ✅ | Converted to OTIO tracks |
+| ITEM elements | ✅ | Converted to OTIO clips |
+| SOURCE (VIDEO) | ✅ | ExternalReference created |
+| SOURCE (WAV/MP3/FLAC/OGG) | ✅ | ExternalReference created |
+| POSITION | ✅ | Clip start time |
+| LENGTH | ✅ | Clip duration |
+| SOFFS | ✅ | Source offset |
+| NAME | ✅ | Track/clip names |
+| FADEIN/FADEOUT | ✅ | Mapped to Video Faders |
+| FILE paths | ✅ | Windows paths supported |
+
+## Limitations
+
+- **Write Support**: Currently read-only; write_to_string() is a placeholder
+- **MIDI Support**: MIDI sources are recognized but not fully processed
+- **Effects**: Only standard Resolve effects are generated; RPP effects are not preserved
+- **Markers**: Not yet implemented
+- **Nesting**: Nested tracks/compound items not supported
+
+## Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Run tests (`uv run pytest`)
+5. Run linting (`uv run ruff check src/`)
+6. Commit your changes (`git commit -m 'Add amazing feature'`)
+7. Push to the branch (`git push origin feature/amazing-feature`)
+8. Open a Pull Request
+
+## License
+
+This project is licensed under the Apache License 2.0 - see the [LICENSE.md](LICENSE.md) file for details.
+
+## Acknowledgments
+
+- [OpenTimelineIO](https://github.com/PixarAnimationStudios/OpenTimelineIO) - The core library
+- [rpp](https://github.com/leafac/reaper) - Reaper project file parser
+- [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve) - For the OTIO compatibility reference
+
+## Contact
+
+- **Author**: Quantum Cat (songjh123123@outlook.com)
+- **Repository**: https://github.com/drunkenQCat/otio-rpp-adapter
+- **Issues**: https://github.com/drunkenQCat/otio-rpp-adapter/issues
