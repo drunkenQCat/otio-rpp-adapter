@@ -2,7 +2,7 @@
 [Deprecated] Fade effect handling for Resolve compatibility.
 """
 
-from typing import Any, Dict, Optional
+from typing import Optional
 
 import opentimelineio as otio
 

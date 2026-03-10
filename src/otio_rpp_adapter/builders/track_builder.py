@@ -133,27 +133,28 @@ def convert_track(
 
     # Parse all items into ItemData objects
     from otio_rpp_adapter.parsers.item_parser import parse_item_data
-    
+
     item_data_list = []
     for item in items:
         item_data = parse_item_data(item)
         item_data_list.append(item_data)
-    
+
     # Detect crossfades and adjust clip source_ranges
     from otio_rpp_adapter.builders.crossfade import detect_transitions
+
     transitions = detect_transitions(item_data_list, frame_rate)
-    
+
     # Adjust clip durations for crossfades
     # For each crossfade, both clips lose half the transition duration
     for transition in transitions:
         if transition.transition_type == "crossfade":
             # Half the transition duration in seconds
             half_transition_seconds = transition.duration_seconds / 2
-            
+
             # Clip A (fade out): reduce duration, keep start_time
             clip_a = item_data_list[transition.clip_index]
             clip_a.length = clip_a.length - half_transition_seconds
-            
+
             # Clip B (fade in): reduce duration, adjust start_time (source out point stays same)
             clip_b = item_data_list[transition.next_clip_index]
             clip_b.length = clip_b.length - half_transition_seconds
@@ -176,9 +177,10 @@ def convert_track(
 
     # Build the track with gaps between items
     _build_track_with_gaps(track, clip_data_list, frame_rate)
-    
+
     # Insert transitions into the track
     from otio_rpp_adapter.builders.crossfade import insert_transitions_into_track
+
     insert_transitions_into_track(track, item_data_list, transitions, frame_rate)
 
     return track

@@ -14,7 +14,7 @@ from opentimelineio.core import Composable
 
 import math
 from dataclasses import dataclass
-from typing import List, Literal, Optional, Tuple
+from typing import List, Literal, Optional
 from collections import defaultdict
 
 import opentimelineio as otio

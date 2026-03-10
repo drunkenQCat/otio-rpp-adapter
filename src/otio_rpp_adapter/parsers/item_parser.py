@@ -142,4 +142,3 @@ def parse_fade_parameters(value: Any) -> Optional[FadeData]:
         pass
 
     return None
-
