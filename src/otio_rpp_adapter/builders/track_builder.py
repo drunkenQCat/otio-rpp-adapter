@@ -10,7 +10,6 @@ import opentimelineio as otio
 import rpp
 
 from otio_rpp_adapter.config import DEFAULTS
-from otio_rpp_adapter.parsers import parse_item_data
 from otio_rpp_adapter.builders.clip_builder import create_clip, create_gap
 from otio_rpp_adapter.effects import create_track_metadata
 from otio_rpp_adapter.utils import find_all, get_value, to_str
@@ -81,32 +80,6 @@ def _build_track_with_gaps(
         current_time = position + length
 
 
-def _convert_item(
-    item_element: rpp.Element,
-    frame_rate: float,
-    is_audio_track: bool = False,
-) -> Tuple[float, float, Optional[otio.schema.Clip]]:
-    """
-    Convert an RPP ITEM element to an OTIO Clip.
-
-    Args:
-        item_element: The ITEM element from the RPP file.
-        frame_rate: The project frame rate.
-        is_audio_track: Whether this item is on an audio track.
-
-    Returns:
-        A tuple of (position, length, clip) where position and length
-        are in seconds, and clip is the OTIO Clip object.
-    """
-    # Parse item data
-    item_data = parse_item_data(item_element)
-
-    # Create the clip
-    clip = create_clip(item_data, frame_rate, is_audio_track)
-
-    return item_data.position, item_data.length, clip
-
-
 def convert_track(
     track_element: rpp.Element,
     frame_rate: float,
@@ -158,17 +131,54 @@ def convert_track(
         # Empty track - return it anyway
         return track
 
-    # Convert all items
-    item_data_list: List[Tuple[float, float, otio.schema.Clip]] = []
+    # Parse all items into ItemData objects
+    from otio_rpp_adapter.parsers.item_parser import parse_item_data
+    
+    item_data_list = []
     for item in items:
-        position, length, clip = _convert_item(item, frame_rate, is_audio_track)
+        item_data = parse_item_data(item)
+        item_data_list.append(item_data)
+    
+    # Detect crossfades and adjust clip source_ranges
+    from otio_rpp_adapter.builders.crossfade import detect_transitions
+    transitions = detect_transitions(item_data_list, frame_rate)
+    
+    # Adjust clip durations for crossfades
+    # For each crossfade, both clips lose half the transition duration
+    for transition in transitions:
+        if transition.transition_type == "crossfade":
+            # Half the transition duration in seconds
+            half_transition_seconds = transition.duration_seconds / 2
+            
+            # Clip A (fade out): reduce duration, keep start_time
+            clip_a = item_data_list[transition.clip_index]
+            clip_a.length = clip_a.length - half_transition_seconds
+            
+            # Clip B (fade in): reduce duration, adjust start_time (source out point stays same)
+            clip_b = item_data_list[transition.next_clip_index]
+            clip_b.length = clip_b.length - half_transition_seconds
+            # Adjust source_offset to shift the source out point
+            # source_out = source_offset + length (before adjustment)
+            # After: source_offset_new = source_offset + half_transition
+            clip_b.source_offset = clip_b.source_offset + half_transition_seconds
+
+    # Convert all items to Clips
+    clip_data_list: List[Tuple[float, float, otio.schema.Clip]] = []
+    for item_data in item_data_list:
+        position = item_data.position
+        length = item_data.length
+        clip = create_clip(item_data, frame_rate, is_audio_track)
         if clip is not None:
-            item_data_list.append((position, length, clip))
+            clip_data_list.append((position, length, clip))
 
     # Sort by position
-    item_data_list.sort(key=lambda x: x[0])
+    clip_data_list.sort(key=lambda x: x[0])
 
     # Build the track with gaps between items
-    _build_track_with_gaps(track, item_data_list, frame_rate)
+    _build_track_with_gaps(track, clip_data_list, frame_rate)
+    
+    # Insert transitions into the track
+    from otio_rpp_adapter.builders.crossfade import insert_transitions_into_track
+    insert_transitions_into_track(track, item_data_list, transitions, frame_rate)
 
     return track

@@ -4,7 +4,7 @@
         "RPP_OTIO": {
             "ProjectVersion": "0.1",
             "ReaperVersion": "7.56/win64",
-            "Timestamp": "1773027119"
+            "Timestamp": "1773133848"
         },
         "Resolve_OTIO": {
             "Resolve OTIO Meta Version": "1.0"
@@ -46,20 +46,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 0.0,
@@ -242,20 +250,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 2.0,
@@ -438,22 +454,30 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 1.0,
-                                    "Enabled": true,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.33333333333333
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.33333333333333,
+                                    "enabled": true,
+                                    "fade_length": 0.33333333333333,
+                                    "is_crossfade": true,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 1.0,
+                                    "preset": 1.1
                                 },
-                                "Length": 1.0,
+                                "Length": 0.833333333333335,
                                 "Position": 4.0,
                                 "SourceType": "VIDEO"
                             },
@@ -465,7 +489,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 24.0
+                                "value": 20.000000000000043
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -570,7 +594,7 @@
                                     "Resolve_OTIO": {
                                         "Effect Name": "Video Faders",
                                         "Enabled": true,
-                                        "FadeOutDuration": 0.0,
+                                        "FadeOutDuration": 0.33333333333333,
                                         "FadeOutEnabled": true,
                                         "FadeOutShape": "Linear",
                                         "Name": "视频推子",
@@ -611,26 +635,80 @@
                         "active_media_reference_key": "DEFAULT_MEDIA"
                     },
                     {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "8": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 8.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 8.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 1.0,
-                                    "Enabled": true,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.33333333333333
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.33333333333333,
+                                    "enabled": true,
+                                    "fade_length": 0.33333333333333,
+                                    "is_crossfade": true,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 1.0,
+                                    "preset": 1.1
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
-                                "Length": 1.0,
+                                "Length": 0.833333333333335,
                                 "Position": 4.66666666666667,
                                 "SourceType": "VIDEO"
                             },
@@ -642,12 +720,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 16.00000000000008
+                                "value": 20.000000000000043
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 0.0
+                                "value": 3.99999999999996
                             }
                         },
                         "effects": [
@@ -796,7 +874,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 7.999999999999929
+                                "value": 11.999999999999893
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -810,24 +888,78 @@
                         "color": null
                     },
                     {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "12": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 0.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 12.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": true,
+                                    "fade_length": 0.5,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.5,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": true,
+                                    "fade_length": 0.25,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.25,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 6.0,
@@ -835,7 +967,7 @@
                             },
                             "Resolve_OTIO": {}
                         },
-                        "name": "Film Grain-.mp4",
+                        "name": "Fade_in_out",
                         "source_range": {
                             "OTIO_SCHEMA": "TimeRange.1",
                             "duration": {
@@ -946,6 +1078,12 @@
                                     "Resolve_OTIO": {
                                         "Effect Name": "Video Faders",
                                         "Enabled": true,
+                                        "FadeInDuration": 0.5,
+                                        "FadeInEnabled": true,
+                                        "FadeInShape": "Linear",
+                                        "FadeOutDuration": 0.25,
+                                        "FadeOutEnabled": true,
+                                        "FadeOutShape": "Linear",
                                         "Name": "视频推子",
                                         "Parameters": [],
                                         "Type": 36
@@ -982,6 +1120,52 @@
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "6": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 6.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 0.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
                     }
                 ],
                 "kind": "Video"
@@ -1010,20 +1194,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 0.0,
@@ -1362,20 +1554,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 2.0,
@@ -1714,22 +1914,30 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 1.0,
-                                    "Enabled": true,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.33333333333333
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.33333333333333,
+                                    "enabled": true,
+                                    "fade_length": 0.33333333333333,
+                                    "is_crossfade": true,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 1.0,
+                                    "preset": 1.1
                                 },
-                                "Length": 1.0,
+                                "Length": 0.833333333333335,
                                 "Position": 4.0,
                                 "SourceType": "VIDEO"
                             },
@@ -1741,7 +1949,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 24.0
+                                "value": 20.000000000000043
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -2002,7 +2210,7 @@
                                     "Resolve_OTIO": {
                                         "Effect Name": "Video Faders",
                                         "Enabled": true,
-                                        "FadeOutDuration": 0.0,
+                                        "FadeOutDuration": 0.33333333333333,
                                         "FadeOutEnabled": true,
                                         "FadeOutShape": "Linear",
                                         "Name": "视频推子",
@@ -2043,26 +2251,80 @@
                         "active_media_reference_key": "DEFAULT_MEDIA"
                     },
                     {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "8": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 8.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 8.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 1.0,
-                                    "Enabled": true,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.33333333333333
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.33333333333333,
+                                    "enabled": true,
+                                    "fade_length": 0.33333333333333,
+                                    "is_crossfade": true,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 1.0,
+                                    "preset": 1.1
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
-                                "Length": 1.0,
+                                "Length": 0.833333333333335,
                                 "Position": 4.66666666666667,
                                 "SourceType": "VIDEO"
                             },
@@ -2074,12 +2336,12 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 16.00000000000008
+                                "value": 20.000000000000043
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 0.0
+                                "value": 3.99999999999996
                             }
                         },
                         "effects": [
@@ -2384,7 +2646,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 7.999999999999929
+                                "value": 11.999999999999893
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -2398,24 +2660,78 @@
                         "color": null
                     },
                     {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "12": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 0.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 12.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    },
+                    {
                         "OTIO_SCHEMA": "Clip.2",
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": true,
+                                    "fade_length": 0.5,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.5,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": true,
+                                    "fade_length": 0.25,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.25,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 6.0,
@@ -2423,7 +2739,7 @@
                             },
                             "Resolve_OTIO": {}
                         },
-                        "name": "Film Grain-.mp4",
+                        "name": "Fade_in_out",
                         "source_range": {
                             "OTIO_SCHEMA": "TimeRange.1",
                             "duration": {
@@ -2690,6 +3006,12 @@
                                     "Resolve_OTIO": {
                                         "Effect Name": "Video Faders",
                                         "Enabled": true,
+                                        "FadeInDuration": 0.5,
+                                        "FadeInEnabled": true,
+                                        "FadeInShape": "Linear",
+                                        "FadeOutDuration": 0.25,
+                                        "FadeOutEnabled": true,
+                                        "FadeOutShape": "Linear",
                                         "Name": "视频推子",
                                         "Parameters": [],
                                         "Type": 36
@@ -2726,6 +3048,52 @@
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "6": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 6.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 0.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
                     }
                 ],
                 "kind": "Audio"
@@ -2754,20 +3122,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 0.0,
@@ -2950,20 +3326,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.04166666666667,
                                 "Position": 4.95833333333333,
@@ -3146,20 +3530,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.0,
                                 "Position": 0.0,
@@ -3498,20 +3890,28 @@
                         "metadata": {
                             "RPP_OTIO": {
                                 "FadeIn": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "FadeOut": {
-                                    "Curve": 0.0,
-                                    "Enabled": false,
-                                    "EndLen": 0.0,
-                                    "Ramp": 0,
-                                    "Shape": 0,
-                                    "StartLen": 0.0
+                                    "crossfade_curve": 0.0,
+                                    "crossfade_length": 0.0,
+                                    "enabled": false,
+                                    "fade_length": 0.0,
+                                    "is_crossfade": false,
+                                    "original_fade_curve": 0.0,
+                                    "original_fade_length": 0.0,
+                                    "original_fade_preset": 0.0,
+                                    "paired_item_preset": 0.0,
+                                    "preset": 0.0
                                 },
                                 "Length": 1.04166666666667,
                                 "Position": 4.95833333333333,

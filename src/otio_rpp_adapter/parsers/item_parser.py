@@ -2,25 +2,14 @@
 Item element parser.
 """
 
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 import rpp
 
-from otio_rpp_adapter.models import ItemData
+from otio_rpp_adapter.models import ItemData, FadeData
 from otio_rpp_adapter.config import DEFAULTS
 from otio_rpp_adapter.parsers.source_parser import parse_source_element
 from otio_rpp_adapter.utils import find_all, get_value, to_float, to_str
-
-
-# Constants for fade parameter parsing
-FADE_PARAM_COUNT = 6
-FADE_FLAG_INDEX = 0
-FADE_SHAPE_INDEX = 1
-FADE_START_LEN_INDEX = 2
-FADE_END_LEN_INDEX = 3
-FADE_CURVE_INDEX = 4
-FADE_RAMP_INDEX = 5
-FADE_ENABLED_THRESHOLD = 1.0
 
 
 def parse_item_data(item_element: rpp.Element) -> ItemData:
@@ -79,24 +68,30 @@ def parse_item_data(item_element: rpp.Element) -> ItemData:
     return data
 
 
-def parse_fade_parameters(value: Any) -> Optional[Dict[str, Any]]:
+def parse_fade_parameters(value: Any) -> Optional[FadeData]:
     """
     Parse FADEIN or FADEOUT parameters.
 
-    FADE format (7 values): flag shape startlen endlen curve ramp unused
-    - flag: 0 = disabled, 1 = enabled, 1.1 = enabled with special mode
-    - shape: 0 = linear, 1 = S-curve, 2 = exponential, 0.5 = special
-    - startlen: fade-in length in seconds (for FADEIN)
-    - endlen: fade-out length in seconds (for FADEOUT)
-    - curve: curve intensity
-    - ramp: ramp type
-    - unused: unused parameter
+    FADEIN/FADEOUT format (7 values):
+    FADEIN <preset> <original_fade_length> <crossfade_length> <original_fade_preset> <paired_item_preset> <crossfade_curve> <original_fade_curve>
+    FADEOUT <preset> <original_fade_length> <crossfade_length> <original_fade_preset> <paired_item_preset> <crossfade_curve> <original_fade_curve>
+
+    参数含义:
+    [0] preset - 预设类型（0=直线，1=双曲线，4=正抛物线等）
+    [1] original_fade_length - 原始 fade 长度（非 crossfade 时使用）
+    [2] crossfade_length - crossfade 长度（crossfade 状态时才不为 0）
+    [3] original_fade_preset - 原始 fade 的 preset
+    [4] paired_item_preset - 配对 item 的 preset（crossfade 时使用）
+    [5] crossfade_curve - crossfade curve
+    [6] original_fade_curve - 原始 fade curve
+
+    Note: A fade is considered "enabled" if the fade_length > 0.
 
     Args:
         value: The fade parameter list from RPP.
 
     Returns:
-        Dictionary with parsed fade parameters or None if parsing fails.
+        FadeData with parsed parameters or None if parsing fails.
     """
     if value is None:
         return None
@@ -110,20 +105,41 @@ def parse_fade_parameters(value: Any) -> Optional[Dict[str, Any]]:
             # Handle string format (space-separated)
             parts = str(value).split()
 
-        if len(parts) >= FADE_PARAM_COUNT:
-            # Parse flag - handle both integer and float (1.1 means enabled)
-            flag = float(parts[FADE_FLAG_INDEX])
-            enabled = flag >= FADE_ENABLED_THRESHOLD
+        # 需要至少 7 个参数
+        if len(parts) >= 7:
+            preset = float(parts[0])  # [0] preset - 预设类型
+            original_fade_length = float(parts[1])  # [1] 原始 fade 长度
+            crossfade_length = float(parts[2])  # [2] crossfade 长度
+            original_fade_preset = float(parts[3])  # [3] 原始 fade preset
+            paired_item_preset = float(parts[4])  # [4] 配对 item preset
+            crossfade_curve = float(parts[5])  # [5] crossfade curve
+            original_fade_curve = float(parts[6])  # [6] 原始 fade curve
 
-            return {
-                "Enabled": enabled,
-                "Shape": int(float(parts[FADE_SHAPE_INDEX])),
-                "StartLen": float(parts[FADE_START_LEN_INDEX]),
-                "EndLen": float(parts[FADE_END_LEN_INDEX]),
-                "Curve": float(parts[FADE_CURVE_INDEX]),
-                "Ramp": int(parts[FADE_RAMP_INDEX]),
-            }
+            # 判断是否是 crossfade 状态：crossfade_length > 0
+            is_crossfade = crossfade_length > 0
+
+            # 实际使用的 fade 长度：
+            # - 如果是 crossfade 状态，使用 crossfade_length
+            # - 否则使用 original_fade_length (fallback 值)
+            fade_length = crossfade_length if is_crossfade else original_fade_length
+
+            # A fade is "enabled" if the fade length > 0
+            enabled = fade_length > 0
+
+            return FadeData(
+                enabled=enabled,
+                preset=preset,
+                original_fade_length=original_fade_length,
+                crossfade_length=crossfade_length,
+                original_fade_preset=original_fade_preset,
+                paired_item_preset=paired_item_preset,
+                crossfade_curve=crossfade_curve,
+                original_fade_curve=original_fade_curve,
+                is_crossfade=is_crossfade,
+                fade_length=fade_length,
+            )
     except (ValueError, TypeError, IndexError):
         pass
 
     return None
+

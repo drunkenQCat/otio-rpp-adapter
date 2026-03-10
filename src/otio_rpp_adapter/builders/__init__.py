@@ -10,6 +10,7 @@ from otio_rpp_adapter.builders.timeline_builder import (
     create_timeline_from_project,
     get_frame_rate,
 )
+from otio_rpp_adapter.builders import crossfade
 
 __all__ = [
     "create_gap",
@@ -17,4 +18,5 @@ __all__ = [
     "convert_track",
     "create_timeline_from_project",
     "get_frame_rate",
+    "crossfade",
 ]

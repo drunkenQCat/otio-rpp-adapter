@@ -7,7 +7,7 @@ from parsed RPP data.
 
 import opentimelineio as otio
 
-from otio_rpp_adapter.models import ItemData
+from otio_rpp_adapter.models import ItemData, FadeData
 from otio_rpp_adapter.effects import (
     create_clip_metadata,
     create_all_effects_for_clip,
@@ -77,23 +77,10 @@ def create_clip(
     """
     clip = otio.schema.Clip(name=item_data.name)
 
-    # Calculate source_range duration
-    # For crossfade regions, subtract fade length from duration
+    # Set source_range duration from item_data.length
+    # Note: For crossfade clips, length has already been adjusted in track_builder
     duration = item_data.length
-    
-    # Subtract fade out length if present (for crossfade)
-    if item_data.fade_out and item_data.fade_out.get("Enabled"):
-        fade_out_len = item_data.fade_out.get("EndLen", 0)
-        duration = duration - fade_out_len
-    
-    # Subtract fade in length if present (for crossfade)
-    if item_data.fade_in and item_data.fade_in.get("Enabled"):
-        fade_in_len = item_data.fade_in.get("StartLen", 0)
-        duration = duration - fade_in_len
-    
-    # Ensure duration is not negative
-    duration = max(0, duration)
-    
+
     # Set source_range (the portion of the media used)
     # start_time = SOFFS × frame_rate (source offset in frames)
     clip.source_range = otio.opentime.TimeRange(
@@ -118,26 +105,43 @@ def create_clip(
     clip.metadata.update(create_clip_metadata())
 
     # Add RPP-specific data to RPP_OTIO namespace
-    rpp_otio_metadata: dict = {
+    clip.metadata["RPP_OTIO"] = {
         "Position": item_data.position,
         "Length": item_data.length,
         "SourceType": item_data.source_type,
     }
-    clip.metadata["RPP_OTIO"] = rpp_otio_metadata  # type: ignore[assignment]
 
-    # Store fade information if available
+    # Store fade information if available (convert to dict for metadata)
     if item_data.fade_in:
-        clip.metadata["RPP_OTIO"]["FadeIn"] = item_data.fade_in  # type: ignore[index]
+        clip.metadata["RPP_OTIO"]["FadeIn"] = _fade_data_to_dict(item_data.fade_in)  # type: ignore[index]
     if item_data.fade_out:
-        clip.metadata["RPP_OTIO"]["FadeOut"] = item_data.fade_out  # type: ignore[index]
+        clip.metadata["RPP_OTIO"]["FadeOut"] = _fade_data_to_dict(item_data.fade_out)  # type: ignore[index]
 
     # Create standard Resolve effects
     effects_list = create_all_effects_for_clip(is_audio_track)
     for effect in effects_list:
         clip.effects.append(effect)
 
+    if item_data.name == "Fade_in_out":
+        __import__("ipdb").set_trace()
     # Apply fade parameters to Video Faders effect
     if item_data.fade_in or item_data.fade_out:
         apply_fades_to_clip(clip, item_data.fade_in, item_data.fade_out)
 
     return clip
+
+
+def _fade_data_to_dict(fade_data: FadeData) -> dict:
+    """Convert FadeData to dictionary for metadata storage."""
+    return {
+        "enabled": fade_data.enabled,
+        "preset": fade_data.preset,
+        "original_fade_length": fade_data.original_fade_length,
+        "crossfade_length": fade_data.crossfade_length,
+        "original_fade_preset": fade_data.original_fade_preset,
+        "paired_item_preset": fade_data.paired_item_preset,
+        "crossfade_curve": fade_data.crossfade_curve,
+        "original_fade_curve": fade_data.original_fade_curve,
+        "is_crossfade": fade_data.is_crossfade,
+        "fade_length": fade_data.fade_length,
+    }

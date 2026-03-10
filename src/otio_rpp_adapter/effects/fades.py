@@ -1,5 +1,5 @@
 """
-Fade effect handling for Resolve compatibility.
+[Deprecated] Fade effect handling for Resolve compatibility.
 """
 
 from typing import Any, Dict, Optional
@@ -7,12 +7,13 @@ from typing import Any, Dict, Optional
 import opentimelineio as otio
 
 from otio_rpp_adapter.effects.constants import FADE_SHAPE_MAP
+from otio_rpp_adapter.models import FadeData
 
 
 def update_video_faders_for_fade(
     effect: otio.schema.Effect,
     fade_type: str,
-    fade_data: Dict[str, Any],
+    fade_data: FadeData,
 ) -> None:
     """
     Update Video Faders effect with fade parameters.
@@ -20,26 +21,28 @@ def update_video_faders_for_fade(
     Args:
         effect: The Video Faders effect to update.
         fade_type: "in" or "out".
-        fade_data: Fade parameters from RPP (Enabled, Shape, StartLen, EndLen, Curve, Ramp).
+        fade_data: FadeData with fade parameters from RPP.
     """
-    if not fade_data or not fade_data.get("Enabled"):
+    if not fade_data or not fade_data.enabled:
         return
 
-    # Map RPP fade shape to Resolve fade type
-    shape = fade_data.get("Shape", 0)
-    duration = fade_data.get("StartLen" if fade_type == "in" else "EndLen", 0)
+    # Use preset as shape
+    shape = fade_data.preset
+
+    # Use crossfade_length (if crossfade state) or original_fade_length (fallback)
+    fade_length = fade_data.fade_length
 
     # Store fade parameters in the effect metadata
     # Resolve expects these fields in the Resolve_OTIO namespace
     resolve_metadata = effect.metadata.setdefault("Resolve_OTIO", {})  # type: ignore[assignment]
     if fade_type == "in":
-        resolve_metadata["FadeInDuration"] = duration  # type: ignore[index]
+        resolve_metadata["FadeInDuration"] = fade_length  # type: ignore[index]
         resolve_metadata["FadeInShape"] = _map_fade_shape(shape)  # type: ignore[index]
         resolve_metadata["FadeInEnabled"] = True  # type: ignore[index]
     else:
-        resolve_metadata["FadeOutDuration"] = duration  # type: ignore[index]
+        resolve_metadata["FadeOutDuration"] = fade_length  # type: ignore[index]
         resolve_metadata["FadeOutShape"] = _map_fade_shape(shape)  # type: ignore[index]
-        resolve_metadata["FadeOutEnabled"] = True  # type: ignore[index]
+        resolve_metadata["FadeOutEnabled"] = True
 
 
 def _map_fade_shape(rpp_shape: int) -> str:
@@ -71,8 +74,8 @@ def _map_fade_shape(rpp_shape: int) -> str:
 
 def apply_fades_to_clip(
     clip: otio.schema.Clip,
-    fade_in: Optional[Dict[str, Any]] = None,
-    fade_out: Optional[Dict[str, Any]] = None,
+    fade_in: Optional[FadeData] = None,
+    fade_out: Optional[FadeData] = None,
 ) -> None:
     """
     Apply fade parameters to a clip's Video Faders effect.

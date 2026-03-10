@@ -27,448 +27,6 @@
                         "Locked": false
                     }
                 },
-                "name": "11_upscaled_00001",
-                "source_range": null,
-                "effects": [],
-                "markers": [],
-                "enabled": true,
-                "children": [
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {}
-                        },
-                        "name": "11_upscaled_00001_.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 24.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 0.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Transform",
-                                        "Enabled": true,
-                                        "Name": "变换",
-                                        "Parameters": [],
-                                        "Type": 2
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Cropping",
-                                        "Enabled": true,
-                                        "Name": "裁切",
-                                        "Parameters": [],
-                                        "Type": 3
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": true,
-                                        "Name": "动态缩放",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "0": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "1000": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "0": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "1000": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Composite",
-                                        "Enabled": true,
-                                        "Name": "合成",
-                                        "Parameters": [],
-                                        "Type": 1
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Lens Correction",
-                                        "Enabled": true,
-                                        "Name": "镜头校正",
-                                        "Parameters": [],
-                                        "Type": 43
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Retime and Scaling",
-                                        "Enabled": true,
-                                        "Name": "变速与缩放设置",
-                                        "Parameters": [],
-                                        "Type": 22
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Video Faders",
-                                        "Enabled": true,
-                                        "Name": "视频推子",
-                                        "Parameters": [],
-                                        "Type": 36
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "11_upscaled_00001_.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 24.0,
-                                        "value": 193.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 24.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "C:\\CreativeProjects\\Audio Files\\11_upscaled_00001_.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Gap.1",
-                        "metadata": {},
-                        "name": "",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 95.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 0.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true
-                    },
-                    {
-                        "OTIO_SCHEMA": "Clip.2",
-                        "metadata": {
-                            "Resolve_OTIO": {}
-                        },
-                        "name": "20_upscaled_00001_.mp4",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 25.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 0.0
-                            }
-                        },
-                        "effects": [
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Transform",
-                                        "Enabled": true,
-                                        "Name": "变换",
-                                        "Parameters": [],
-                                        "Type": 2
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Cropping",
-                                        "Enabled": true,
-                                        "Name": "裁切",
-                                        "Parameters": [],
-                                        "Type": 3
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Dynamic Zoom",
-                                        "Enabled": true,
-                                        "Name": "动态缩放",
-                                        "Parameters": [
-                                            {
-                                                "Default Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Key Frames": {
-                                                    "0": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    },
-                                                    "1000": {
-                                                        "Value": [
-                                                            0.0,
-                                                            0.0
-                                                        ],
-                                                        "Variant Type": "POINTF"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomCenter",
-                                                "Parameter Value": [
-                                                    0.0,
-                                                    0.0
-                                                ],
-                                                "Variant Type": "POINTF"
-                                            },
-                                            {
-                                                "Default Parameter Value": 1.0,
-                                                "Key Frames": {
-                                                    "0": {
-                                                        "Value": 0.8,
-                                                        "Variant Type": "Double"
-                                                    },
-                                                    "1000": {
-                                                        "Value": 1.0,
-                                                        "Variant Type": "Double"
-                                                    }
-                                                },
-                                                "Parameter ID": "dynamicZoomScale",
-                                                "Parameter Value": 1.0,
-                                                "Variant Type": "Double",
-                                                "maxValue": 100.0,
-                                                "minValue": 0.01
-                                            }
-                                        ],
-                                        "Type": 59
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Composite",
-                                        "Enabled": true,
-                                        "Name": "合成",
-                                        "Parameters": [],
-                                        "Type": 1
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Lens Correction",
-                                        "Enabled": true,
-                                        "Name": "镜头校正",
-                                        "Parameters": [],
-                                        "Type": 43
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Retime and Scaling",
-                                        "Enabled": true,
-                                        "Name": "变速与缩放设置",
-                                        "Parameters": [],
-                                        "Type": 22
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            },
-                            {
-                                "OTIO_SCHEMA": "Effect.1",
-                                "metadata": {
-                                    "Resolve_OTIO": {
-                                        "Effect Name": "Video Faders",
-                                        "Enabled": true,
-                                        "Name": "视频推子",
-                                        "Parameters": [],
-                                        "Type": 36
-                                    }
-                                },
-                                "name": "",
-                                "effect_name": "Resolve Effect"
-                            }
-                        ],
-                        "markers": [],
-                        "enabled": true,
-                        "media_references": {
-                            "DEFAULT_MEDIA": {
-                                "OTIO_SCHEMA": "ExternalReference.1",
-                                "metadata": {},
-                                "name": "20_upscaled_00001_.mp4",
-                                "available_range": {
-                                    "OTIO_SCHEMA": "TimeRange.1",
-                                    "duration": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 24.0,
-                                        "value": 193.0
-                                    },
-                                    "start_time": {
-                                        "OTIO_SCHEMA": "RationalTime.1",
-                                        "rate": 24.0,
-                                        "value": 0.0
-                                    }
-                                },
-                                "available_image_bounds": null,
-                                "target_url": "C:\\CreativeProjects\\Audio Files\\20_upscaled_00001_.mp4"
-                            }
-                        },
-                        "active_media_reference_key": "DEFAULT_MEDIA"
-                    },
-                    {
-                        "OTIO_SCHEMA": "Gap.1",
-                        "metadata": {},
-                        "name": "",
-                        "source_range": {
-                            "OTIO_SCHEMA": "TimeRange.1",
-                            "duration": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 32.0
-                            },
-                            "start_time": {
-                                "OTIO_SCHEMA": "RationalTime.1",
-                                "rate": 24.0,
-                                "value": 0.0
-                            }
-                        },
-                        "effects": [],
-                        "markers": [],
-                        "enabled": true
-                    }
-                ],
-                "kind": "Video"
-            },
-            {
-                "OTIO_SCHEMA": "Track.1",
-                "metadata": {
-                    "Resolve_OTIO": {
-                        "Locked": false
-                    }
-                },
                 "name": "Film Grain",
                 "source_range": null,
                 "effects": [],
@@ -491,7 +49,7 @@
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 0.0
+                                "value": 15.0
                             }
                         },
                         "effects": [
@@ -537,14 +95,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "0": {
+                                                    "-15": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "1000": {
+                                                    "985": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -562,11 +120,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "0": {
+                                                    "-15": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "1000": {
+                                                    "985": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     }
@@ -1130,12 +688,12 @@
                         "in_offset": {
                             "OTIO_SCHEMA": "RationalTime.1",
                             "rate": 24.0,
-                            "value": 4.0
+                            "value": 8.0
                         },
                         "out_offset": {
                             "OTIO_SCHEMA": "RationalTime.1",
                             "rate": 24.0,
-                            "value": 4.0
+                            "value": 8.0
                         },
                         "transition_type": "SMPTE_Dissolve"
                     },
@@ -1340,7 +898,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 16.0
+                                "value": 12.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -1589,6 +1147,494 @@
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Transition.1",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Effects": {
+                                    "Effect Name": "Cross Dissolve",
+                                    "Enabled": true,
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "6": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
+                                },
+                                "Transition Type": "Cross Dissolve"
+                            }
+                        },
+                        "name": "交叉叠化",
+                        "in_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 6.0
+                        },
+                        "out_offset": {
+                            "OTIO_SCHEMA": "RationalTime.1",
+                            "rate": 24.0,
+                            "value": 0.0
+                        },
+                        "transition_type": "SMPTE_Dissolve"
+                    }
+                ],
+                "kind": "Video"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "Resolve_OTIO": {
+                        "Locked": false
+                    }
+                },
+                "name": "11_upscaled_00001",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {}
+                        },
+                        "name": "11_upscaled_00001_.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 24.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Transform",
+                                        "Enabled": true,
+                                        "Name": "变换",
+                                        "Parameters": [],
+                                        "Type": 2
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Cropping",
+                                        "Enabled": true,
+                                        "Name": "裁切",
+                                        "Parameters": [],
+                                        "Type": 3
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": true,
+                                        "Name": "动态缩放",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "1000": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "1000": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Composite",
+                                        "Enabled": true,
+                                        "Name": "合成",
+                                        "Parameters": [],
+                                        "Type": 1
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Lens Correction",
+                                        "Enabled": true,
+                                        "Name": "镜头校正",
+                                        "Parameters": [],
+                                        "Type": 43
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Retime and Scaling",
+                                        "Enabled": true,
+                                        "Name": "变速与缩放设置",
+                                        "Parameters": [],
+                                        "Type": 22
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Video Faders",
+                                        "Enabled": true,
+                                        "Name": "视频推子",
+                                        "Parameters": [],
+                                        "Type": 36
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "11_upscaled_00001_.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 24.0,
+                                        "value": 193.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 24.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "C:\\CreativeProjects\\Audio Files\\11_upscaled_00001_.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Gap.1",
+                        "metadata": {},
+                        "name": "",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 95.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {}
+                        },
+                        "name": "20_upscaled_00001_.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 25.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Transform",
+                                        "Enabled": true,
+                                        "Name": "变换",
+                                        "Parameters": [],
+                                        "Type": 2
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Cropping",
+                                        "Enabled": true,
+                                        "Name": "裁切",
+                                        "Parameters": [],
+                                        "Type": 3
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": true,
+                                        "Name": "动态缩放",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "1000": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "1000": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Composite",
+                                        "Enabled": true,
+                                        "Name": "合成",
+                                        "Parameters": [],
+                                        "Type": 1
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Lens Correction",
+                                        "Enabled": true,
+                                        "Name": "镜头校正",
+                                        "Parameters": [],
+                                        "Type": 43
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Retime and Scaling",
+                                        "Enabled": true,
+                                        "Name": "变速与缩放设置",
+                                        "Parameters": [],
+                                        "Type": 22
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Video Faders",
+                                        "Enabled": true,
+                                        "Name": "视频推子",
+                                        "Parameters": [],
+                                        "Type": 36
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "ExternalReference.1",
+                                "metadata": {},
+                                "name": "20_upscaled_00001_.mp4",
+                                "available_range": {
+                                    "OTIO_SCHEMA": "TimeRange.1",
+                                    "duration": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 24.0,
+                                        "value": 193.0
+                                    },
+                                    "start_time": {
+                                        "OTIO_SCHEMA": "RationalTime.1",
+                                        "rate": 24.0,
+                                        "value": 0.0
+                                    }
+                                },
+                                "available_image_bounds": null,
+                                "target_url": "C:\\CreativeProjects\\Audio Files\\20_upscaled_00001_.mp4"
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Gap.1",
+                        "metadata": {},
+                        "name": "",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 28.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true
                     }
                 ],
                 "kind": "Video"
@@ -1635,7 +1681,7 @@
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 0.0
+                                "value": 15.0
                             }
                         },
                         "effects": [
@@ -1833,14 +1879,14 @@
                                                     0.0
                                                 ],
                                                 "Key Frames": {
-                                                    "0": {
+                                                    "-15": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
                                                         ],
                                                         "Variant Type": "POINTF"
                                                     },
-                                                    "1000": {
+                                                    "985": {
                                                         "Value": [
                                                             0.0,
                                                             0.0
@@ -1858,11 +1904,11 @@
                                             {
                                                 "Default Parameter Value": 1.0,
                                                 "Key Frames": {
-                                                    "0": {
+                                                    "-15": {
                                                         "Value": 0.8,
                                                         "Variant Type": "Double"
                                                     },
-                                                    "1000": {
+                                                    "985": {
                                                         "Value": 1.0,
                                                         "Variant Type": "Double"
                                                     }
@@ -2720,25 +2766,44 @@
                         "metadata": {
                             "Resolve_OTIO": {
                                 "Effects": {
-                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Effect Name": "Cross Dissolve",
                                     "Enabled": true,
-                                    "Name": "交叉渐变",
-                                    "Parameters": [],
-                                    "Type": 40
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "8": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
                                 },
-                                "Transition Type": "Cross Fade 0DB"
+                                "Transition Type": "Cross Dissolve"
                             }
                         },
-                        "name": "交叉渐变 0 分贝",
+                        "name": "交叉叠化",
                         "in_offset": {
                             "OTIO_SCHEMA": "RationalTime.1",
                             "rate": 24.0,
-                            "value": 4.0
+                            "value": 8.0
                         },
                         "out_offset": {
                             "OTIO_SCHEMA": "RationalTime.1",
                             "rate": 24.0,
-                            "value": 4.0
+                            "value": 8.0
                         },
                         "transition_type": "SMPTE_Dissolve"
                     },
@@ -3106,7 +3171,7 @@
                             "duration": {
                                 "OTIO_SCHEMA": "RationalTime.1",
                                 "rate": 24.0,
-                                "value": 16.0
+                                "value": 12.0
                             },
                             "start_time": {
                                 "OTIO_SCHEMA": "RationalTime.1",
@@ -3123,16 +3188,35 @@
                         "metadata": {
                             "Resolve_OTIO": {
                                 "Effects": {
-                                    "Effect Name": "Cross Fade 0 dB",
+                                    "Effect Name": "Cross Dissolve",
                                     "Enabled": true,
-                                    "Name": "交叉渐变",
-                                    "Parameters": [],
-                                    "Type": 40
+                                    "Name": "交叉叠化",
+                                    "Parameters": [
+                                        {
+                                            "Default Parameter Value": 0.0,
+                                            "Key Frames": {
+                                                "0": {
+                                                    "Value": 0.0,
+                                                    "Variant Type": "Double"
+                                                },
+                                                "12": {
+                                                    "Value": 1.0,
+                                                    "Variant Type": "Double"
+                                                }
+                                            },
+                                            "Parameter ID": "transitionCustomCurvesKeyframes",
+                                            "Parameter Value": 0.0,
+                                            "Variant Type": "Double",
+                                            "maxValue": 1.0,
+                                            "minValue": 0.0
+                                        }
+                                    ],
+                                    "Type": 9
                                 },
-                                "Transition Type": "Cross Fade 0DB"
+                                "Transition Type": "Cross Dissolve"
                             }
                         },
-                        "name": "交叉渐变 0 分贝",
+                        "name": "交叉叠化",
                         "in_offset": {
                             "OTIO_SCHEMA": "RationalTime.1",
                             "rate": 24.0,
@@ -3499,6 +3583,750 @@
                             }
                         },
                         "active_media_reference_key": "DEFAULT_MEDIA"
+                    }
+                ],
+                "kind": "Audio"
+            },
+            {
+                "OTIO_SCHEMA": "Track.1",
+                "metadata": {
+                    "Resolve_OTIO": {
+                        "Audio Type": "Adaptive 16",
+                        "Locked": false,
+                        "SoloOn": false
+                    }
+                },
+                "name": "11_upscaled_00001",
+                "source_range": null,
+                "effects": [],
+                "markers": [],
+                "enabled": true,
+                "children": [
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ]
+                            }
+                        },
+                        "name": "11_upscaled_00001_.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 24.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Volume and Fades",
+                                        "Enabled": true,
+                                        "Name": "音量",
+                                        "Parameters": [],
+                                        "Type": 62
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Pan",
+                                        "Enabled": true,
+                                        "Name": "声像",
+                                        "Parameters": [],
+                                        "Type": 72
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Pitch",
+                                        "Enabled": true,
+                                        "Name": "音调",
+                                        "Parameters": [],
+                                        "Type": 67
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Equaliser",
+                                        "Enabled": true,
+                                        "Name": "均衡器",
+                                        "Parameters": [],
+                                        "Type": 64
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": false,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 0,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 0,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": true,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 1,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 1,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": true,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 2,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 2,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": false,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 3,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 3,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Transform",
+                                        "Enabled": true,
+                                        "Name": "变换",
+                                        "Parameters": [],
+                                        "Type": 2
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Cropping",
+                                        "Enabled": true,
+                                        "Name": "裁切",
+                                        "Parameters": [],
+                                        "Type": 3
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": true,
+                                        "Name": "动态缩放",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "1000": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "1000": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Composite",
+                                        "Enabled": true,
+                                        "Name": "合成",
+                                        "Parameters": [],
+                                        "Type": 1
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Lens Correction",
+                                        "Enabled": true,
+                                        "Name": "镜头校正",
+                                        "Parameters": [],
+                                        "Type": 43
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Retime and Scaling",
+                                        "Enabled": true,
+                                        "Name": "变速与缩放设置",
+                                        "Parameters": [],
+                                        "Type": 22
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Video Faders",
+                                        "Enabled": true,
+                                        "Name": "视频推子",
+                                        "Parameters": [],
+                                        "Type": 36
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "MissingReference.1",
+                                "metadata": {},
+                                "name": "",
+                                "available_range": null,
+                                "available_image_bounds": null
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Gap.1",
+                        "metadata": {},
+                        "name": "",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 95.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true
+                    },
+                    {
+                        "OTIO_SCHEMA": "Clip.2",
+                        "metadata": {
+                            "Resolve_OTIO": {
+                                "Channels": [
+                                    {
+                                        "Source Channel ID": 0,
+                                        "Source Track ID": 0
+                                    },
+                                    {
+                                        "Source Channel ID": 1,
+                                        "Source Track ID": 0
+                                    }
+                                ]
+                            }
+                        },
+                        "name": "20_upscaled_00001_.mp4",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 25.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Volume and Fades",
+                                        "Enabled": true,
+                                        "Name": "音量",
+                                        "Parameters": [],
+                                        "Type": 62
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Pan",
+                                        "Enabled": true,
+                                        "Name": "声像",
+                                        "Parameters": [],
+                                        "Type": 72
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Pitch",
+                                        "Enabled": true,
+                                        "Name": "音调",
+                                        "Parameters": [],
+                                        "Type": 67
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Clip Equaliser",
+                                        "Enabled": true,
+                                        "Name": "均衡器",
+                                        "Parameters": [],
+                                        "Type": 64
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": false,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 0,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 0,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": true,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 1,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 1,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": true,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 2,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 2,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Fairlight Equaliser Band",
+                                        "Enabled": false,
+                                        "Name": "均衡器段",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": 3,
+                                                "Key Frames": {},
+                                                "Parameter ID": "eq band index",
+                                                "Parameter Value": 3,
+                                                "Variant Type": "Int",
+                                                "maxValue": 3.0,
+                                                "minValue": -1.0
+                                            }
+                                        ],
+                                        "Type": 63
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Transform",
+                                        "Enabled": true,
+                                        "Name": "变换",
+                                        "Parameters": [],
+                                        "Type": 2
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Cropping",
+                                        "Enabled": true,
+                                        "Name": "裁切",
+                                        "Parameters": [],
+                                        "Type": 3
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Dynamic Zoom",
+                                        "Enabled": true,
+                                        "Name": "动态缩放",
+                                        "Parameters": [
+                                            {
+                                                "Default Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    },
+                                                    "1000": {
+                                                        "Value": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "Variant Type": "POINTF"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomCenter",
+                                                "Parameter Value": [
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "Variant Type": "POINTF"
+                                            },
+                                            {
+                                                "Default Parameter Value": 1.0,
+                                                "Key Frames": {
+                                                    "0": {
+                                                        "Value": 0.8,
+                                                        "Variant Type": "Double"
+                                                    },
+                                                    "1000": {
+                                                        "Value": 1.0,
+                                                        "Variant Type": "Double"
+                                                    }
+                                                },
+                                                "Parameter ID": "dynamicZoomScale",
+                                                "Parameter Value": 1.0,
+                                                "Variant Type": "Double",
+                                                "maxValue": 100.0,
+                                                "minValue": 0.01
+                                            }
+                                        ],
+                                        "Type": 59
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Composite",
+                                        "Enabled": true,
+                                        "Name": "合成",
+                                        "Parameters": [],
+                                        "Type": 1
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Lens Correction",
+                                        "Enabled": true,
+                                        "Name": "镜头校正",
+                                        "Parameters": [],
+                                        "Type": 43
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Retime and Scaling",
+                                        "Enabled": true,
+                                        "Name": "变速与缩放设置",
+                                        "Parameters": [],
+                                        "Type": 22
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            },
+                            {
+                                "OTIO_SCHEMA": "Effect.1",
+                                "metadata": {
+                                    "Resolve_OTIO": {
+                                        "Effect Name": "Video Faders",
+                                        "Enabled": true,
+                                        "Name": "视频推子",
+                                        "Parameters": [],
+                                        "Type": 36
+                                    }
+                                },
+                                "name": "",
+                                "effect_name": "Resolve Effect"
+                            }
+                        ],
+                        "markers": [],
+                        "enabled": true,
+                        "media_references": {
+                            "DEFAULT_MEDIA": {
+                                "OTIO_SCHEMA": "MissingReference.1",
+                                "metadata": {},
+                                "name": "",
+                                "available_range": null,
+                                "available_image_bounds": null
+                            }
+                        },
+                        "active_media_reference_key": "DEFAULT_MEDIA"
+                    },
+                    {
+                        "OTIO_SCHEMA": "Gap.1",
+                        "metadata": {},
+                        "name": "",
+                        "source_range": {
+                            "OTIO_SCHEMA": "TimeRange.1",
+                            "duration": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 28.0
+                            },
+                            "start_time": {
+                                "OTIO_SCHEMA": "RationalTime.1",
+                                "rate": 24.0,
+                                "value": 0.0
+                            }
+                        },
+                        "effects": [],
+                        "markers": [],
+                        "enabled": true
                     }
                 ],
                 "kind": "Audio"
