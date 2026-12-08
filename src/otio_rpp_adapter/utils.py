@@ -10,7 +10,11 @@ from typing import Any, List, Optional
 import rpp
 
 
-def get_value(element: Optional[rpp.Element], tag: str, default: Any = None) -> Any:
+def get_value(
+    element: Optional[rpp.Element],
+    tag: str,
+    default: Any = None,
+) -> Any:
     """
     Get the value of a child element by tag.
 
@@ -38,7 +42,10 @@ def get_value(element: Optional[rpp.Element], tag: str, default: Any = None) -> 
     return default
 
 
-def get_element(element: Optional[rpp.Element], tag: str) -> Optional[Any]:
+def get_element(
+    element: Optional[rpp.Element],
+    tag: str,
+) -> Optional[Any]:
     """
     Get a child element by tag.
 
@@ -60,7 +67,10 @@ def get_element(element: Optional[rpp.Element], tag: str) -> Optional[Any]:
     return None
 
 
-def find_all(element: Optional[rpp.Element], tag: str) -> List[Any]:
+def find_all(
+    element: Optional[rpp.Element],
+    tag: str,
+) -> List[rpp.Element]:
     """
     Find all child elements with the given tag.
 

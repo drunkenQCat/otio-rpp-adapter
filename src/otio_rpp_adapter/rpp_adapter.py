@@ -10,7 +10,10 @@ import opentimelineio as otio
 import rpp
 
 from otio_rpp_adapter.config import PATH_TAG_CONFIG
-from otio_rpp_adapter.builders import create_timeline_from_project, get_frame_rate
+from otio_rpp_adapter.builders import (
+    create_timeline_from_project,
+    get_frame_rate,
+)
 
 
 def _preprocess_rpp(input_str: str) -> str:
@@ -34,7 +37,7 @@ def _preprocess_rpp(input_str: str) -> str:
         path = match.group(2)
         return f'{prefix}"{path}"'
 
-    # Match tags followed by Windows path (C:\ or D:\ etc.)
+    # Match tags followed by Windows path (C:\\ or D:\\ etc.)
     content = re.sub(
         rf"(({PATH_TAG_CONFIG.pattern})\s+)([A-Za-z]:\\[^\s\n]+)",
         quote_windows_path,

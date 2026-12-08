@@ -1,8 +1,9 @@
 """
 Crossfade and Transition handling for the RPP adapter.
 
-This module provides the framework for handling crossfades and transitions
-between clips. It converts RPP FADEIN/FADEOUT parameters to OTIO Transition objects.
+This module provides the framework for handling crossfades and
+transitions between clips. It converts RPP FADEIN/FADEOUT
+parameters to OTIO Transition objects.
 
 Transition Types:
 1. Fade In: Clip with FADEIN at track start or after gap
@@ -32,7 +33,8 @@ class TransitionData:
     Data structure to hold transition information.
 
     Attributes:
-        transition_type: Type of transition ("fade_in", "fade_out", "crossfade")
+        transition_type: Type of transition
+            ("fade_in", "fade_out", "crossfade")
         duration_seconds: Duration of the transition in seconds
         duration_frames: Duration of the transition in frames (calculated)
         in_offset_frames: In offset in frames (for OTIO Transition)
@@ -72,7 +74,8 @@ def detect_transitions(
     Detect transitions (fade in/out/crossfade) from item data.
 
     根据 CROSSFADE_TODO.md 文档：
-    - FADEIN/FADEOUT 有 7 个参数：preset, duration, crossfade_len, curve_a, preset_a, curve_b, preset_b
+    - FADEIN/FADEOUT 有 7 个参数：preset, duration, crossfade_len,
+      curve_a, preset_a, curve_b, preset_b
     - crossfade_len > 0 表示处于 crossfade 状态
     - crossfade_len = 0 表示普通 fade，使用 duration 作为 fallback 值
 
@@ -175,8 +178,8 @@ def detect_transitions(
                                 transition_type="crossfade",
                                 duration_seconds=crossfade_duration,
                                 duration_frames=duration_frames,
-                                in_offset_frames=duration_frames,  # Full duration
-                                out_offset_frames=duration_frames,  # Full duration
+                                in_offset_frames=duration_frames,
+                                out_offset_frames=duration_frames,
                                 clip_index=i,
                                 next_clip_index=i + 1,
                                 fade_params=item.fade_out,
@@ -349,8 +352,8 @@ def insert_transitions_into_track(
     """
     Insert transitions into a track at the appropriate positions.
 
-    This function modifies the track in-place, inserting Transition objects
-    between clips where appropriate.
+    This function modifies the track in-place, inserting Transition
+    objects between clips where appropriate.
 
     Args:
         track: The OTIO Track to modify.
@@ -365,13 +368,13 @@ def insert_transitions_into_track(
     children = list(track)
 
     # Group transitions by clip_index
-
     transitions_by_clip: defaultdict[int, list[TransitionData]] = defaultdict(list)
     for t in transitions:
         transitions_by_clip[t.clip_index].append(t)
 
     # Process clips from last to first (to preserve indices)
-    # For each clip, insert fade_out first (after clip), then fade_in (before clip)
+    # For each clip, insert fade_out first (after clip),
+    # then fade_in (before clip)
     for clip_index in sorted(transitions_by_clip.keys(), reverse=True):
         ts = transitions_by_clip[clip_index]
 

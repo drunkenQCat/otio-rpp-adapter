@@ -29,19 +29,19 @@ def update_video_faders_for_fade(
     # Use preset as shape
     shape = fade_data.preset
 
-    # Use crossfade_length (if crossfade state) or original_fade_length (fallback)
+    # Use crossfade_length (if crossfade) or original_fade_length (fallback)
     fade_length = fade_data.fade_length
 
     # Store fade parameters in the effect metadata
     # Resolve expects these fields in the Resolve_OTIO namespace
-    resolve_metadata = effect.metadata.setdefault("Resolve_OTIO", {})  # type: ignore[assignment]
+    resolve_metadata = effect.metadata.setdefault("Resolve_OTIO", {})
     if fade_type == "in":
-        resolve_metadata["FadeInDuration"] = fade_length  # type: ignore[index]
-        resolve_metadata["FadeInShape"] = _map_fade_shape(shape)  # type: ignore[index]
-        resolve_metadata["FadeInEnabled"] = True  # type: ignore[index]
+        resolve_metadata["FadeInDuration"] = fade_length
+        resolve_metadata["FadeInShape"] = _map_fade_shape(shape)
+        resolve_metadata["FadeInEnabled"] = True
     else:
-        resolve_metadata["FadeOutDuration"] = fade_length  # type: ignore[index]
-        resolve_metadata["FadeOutShape"] = _map_fade_shape(shape)  # type: ignore[index]
+        resolve_metadata["FadeOutDuration"] = fade_length
+        resolve_metadata["FadeOutShape"] = _map_fade_shape(shape)
         resolve_metadata["FadeOutEnabled"] = True
 
 

@@ -1,8 +1,11 @@
 """
 Track building utilities for the RPP adapter.
 
-This module handles the conversion of RPP TRACK elements to OTIO Track objects.
+This module handles the conversion of RPP TRACK elements to
+OTIO Track objects.
 """
+
+from otio_rpp_adapter.models import ItemData
 
 from typing import List, Optional, Tuple
 
@@ -134,7 +137,7 @@ def convert_track(
     # Parse all items into ItemData objects
     from otio_rpp_adapter.parsers.item_parser import parse_item_data
 
-    item_data_list = []
+    item_data_list: list[ItemData] = []
     for item in items:
         item_data = parse_item_data(item)
         item_data_list.append(item_data)
@@ -147,7 +150,10 @@ def convert_track(
     # Adjust clip durations for crossfades
     # For each crossfade, both clips lose half the transition duration
     for transition in transitions:
-        if transition.transition_type == "crossfade":
+        if (
+            transition.transition_type == "crossfade"
+            and transition.next_clip_index is not None
+        ):
             # Half the transition duration in seconds
             half_transition_seconds = transition.duration_seconds / 2
 
@@ -155,12 +161,12 @@ def convert_track(
             clip_a = item_data_list[transition.clip_index]
             clip_a.length = clip_a.length - half_transition_seconds
 
-            # Clip B (fade in): reduce duration, adjust start_time (source out point stays same)
+            # Clip B (fade in): reduce duration, adjust start_time
+            # source_out = source_offset + length (before adjustment)
+            # After: source_offset_new = source_offset + half_transition
             clip_b = item_data_list[transition.next_clip_index]
             clip_b.length = clip_b.length - half_transition_seconds
             # Adjust source_offset to shift the source out point
-            # source_out = source_offset + length (before adjustment)
-            # After: source_offset_new = source_offset + half_transition
             clip_b.source_offset = clip_b.source_offset + half_transition_seconds
 
     # Convert all items to Clips

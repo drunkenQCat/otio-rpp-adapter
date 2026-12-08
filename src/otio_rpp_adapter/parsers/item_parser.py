@@ -73,8 +73,12 @@ def parse_fade_parameters(value: Any) -> Optional[FadeData]:
     Parse FADEIN or FADEOUT parameters.
 
     FADEIN/FADEOUT format (7 values):
-    FADEIN <preset> <original_fade_length> <crossfade_length> <original_fade_preset> <paired_item_preset> <crossfade_curve> <original_fade_curve>
-    FADEOUT <preset> <original_fade_length> <crossfade_length> <original_fade_preset> <paired_item_preset> <crossfade_curve> <original_fade_curve>
+    FADEIN <preset> <original_fade_length> <crossfade_length>
+           <original_fade_preset> <paired_item_preset>
+           <crossfade_curve> <original_fade_curve>
+    FADEOUT <preset> <original_fade_length> <crossfade_length>
+            <original_fade_preset> <paired_item_preset>
+            <crossfade_curve> <original_fade_curve>
 
     参数含义:
     [0] preset - 预设类型（0=直线，1=双曲线，4=正抛物线等）
@@ -97,8 +101,11 @@ def parse_fade_parameters(value: Any) -> Optional[FadeData]:
         return None
 
     try:
-        # Handle list format from rpp library
-        if isinstance(value, list):
+        # Handle rpp.Element format (tests use this)
+        if isinstance(value, rpp.Element):
+            # Skip the tag name and use the attrib list
+            parts = value.attrib[1:] if len(value.attrib) > 1 else value.attrib
+        elif isinstance(value, list):
             # Skip the tag name (value[0]) and parse the rest
             parts = value[1:] if len(value) > 1 else []
         else:

@@ -47,4 +47,7 @@ def parse_source_element(
                 elif isinstance(file_element, rpp.Element) and file_element.attrib:
                     file_path = str(file_element.attrib[0])
 
-    return SourceTypeInfo(source_type=source_type, file_path=file_path)
+    return SourceTypeInfo(
+        source_type=source_type,
+        file_path=file_path,
+    )

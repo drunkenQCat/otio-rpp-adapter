@@ -1,7 +1,8 @@
 """
 Timeline building utilities for the RPP adapter.
 
-This module handles the creation of OTIO Timeline objects from parsed RPP projects.
+This module handles the creation of OTIO Timeline objects from
+parsed RPP projects.
 """
 
 import opentimelineio as otio

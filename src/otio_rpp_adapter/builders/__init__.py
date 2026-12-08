@@ -1,7 +1,8 @@
 """
 Builders for creating OTIO objects from RPP data.
 
-This package contains functions for building OTIO Clip, Track, and Timeline objects.
+This package contains functions for building OTIO Clip, Track,
+and Timeline objects.
 """
 
 from otio_rpp_adapter.builders.clip_builder import create_gap, create_clip
