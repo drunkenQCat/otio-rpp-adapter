@@ -21,15 +21,15 @@ class FadeData:
     """
 
     enabled: bool = False
-    preset: float = 0.0                    # [0] 预设类型
-    original_fade_length: float = 0.0      # [1] 原始 fade 长度
-    crossfade_length: float = 0.0          # [2] crossfade 长度
-    original_fade_preset: float = 0.0      # [3] 原始 fade preset
-    paired_item_preset: float = 0.0        # [4] 配对 item preset
-    crossfade_curve: float = 0.0           # [5] crossfade curve
-    original_fade_curve: float = 0.0       # [6] 原始 fade curve
-    is_crossfade: bool = False             # crossfade_length > 0
-    fade_length: float = 0.0               # 实际使用的 fade 长度
+    preset: float = 0.0  # [0] 预设类型
+    original_fade_length: float = 0.0  # [1] 原始 fade 长度
+    crossfade_length: float = 0.0  # [2] crossfade 长度
+    original_fade_preset: float = 0.0  # [3] 原始 fade preset
+    paired_item_preset: float = 0.0  # [4] 配对 item preset
+    crossfade_curve: float = 0.0  # [5] crossfade curve
+    original_fade_curve: float = 0.0  # [6] 原始 fade curve
+    is_crossfade: bool = False  # crossfade_length > 0
+    fade_length: float = 0.0  # 实际使用的 fade 长度
 
 
 @dataclass
@@ -45,3 +45,4 @@ class ItemData:
     source_type: str = ""
     fade_in: Optional[FadeData] = None
     fade_out: Optional[FadeData] = None
+    muted: bool = False

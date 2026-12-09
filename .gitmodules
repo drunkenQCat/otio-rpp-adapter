@@ -1,0 +1,3 @@
+[submodule "native/rpp-parser"]
+	path = native/rpp-parser
+	url = https://github.com/drunkenQCat/rpp-parser.git

@@ -128,4 +128,6 @@ dmypy.json
 # Pyre type checker
 .pyre/
 tests/sample_data/Backups
-vibe_analyzes
+# vibe_analyzes
+/target/
+/.migration-check/

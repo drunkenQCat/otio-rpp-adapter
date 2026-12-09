@@ -30,7 +30,7 @@ class MediaTypesConfig:
     """Configuration for media source types."""
 
     VIDEO: Tuple[str, ...] = ("VIDEO",)
-    AUDIO: Tuple[str, ...] = ("WAV", "MP3", "FLAC", "OGG", "MIDI")
+    AUDIO: Tuple[str, ...] = ("WAVE", "WAV", "MP3", "FLAC", "OGG", "MIDI", "AIFF", "OPUS")
 
     @property
     def all_media(self) -> Tuple[str, ...]:

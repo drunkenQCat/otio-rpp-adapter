@@ -98,7 +98,10 @@ def create_fairlight_effect(
     )
 
 
-def create_fairlight_eq_band(index: int, enabled: bool) -> otio.schema.Effect:
+def create_fairlight_eq_band(
+    index: int,
+    enabled: bool,
+) -> otio.schema.Effect:
     """
     Create a Fairlight EQ band effect.
 
@@ -157,7 +160,8 @@ def create_fairlight_audio_effects() -> List[otio.schema.Effect]:
     Create the Fairlight audio effects for audio clips.
 
     Returns:
-        List of otio.schema.Effect objects (8 effects: volume/pan/pitch/eq + 4 eq bands).
+        List of otio.schema.Effect objects
+        (8 effects: volume/pan/pitch/eq + 4 eq bands).
     """
     effects: List[otio.schema.Effect] = []
 
@@ -185,7 +189,8 @@ def create_all_effects_for_clip(
     Create all effects needed for a clip.
 
     Args:
-        is_audio_track: Whether this is an audio track (adds Fairlight effects).
+        is_audio_track: Whether this is an audio track
+            (adds Fairlight effects).
 
     Returns:
         List of otio.schema.Effect objects.

@@ -1,39 +1,32 @@
 """
 Timeline building utilities for the RPP adapter.
 
-This module handles the creation of OTIO Timeline objects from parsed RPP projects.
+This module handles the creation of OTIO Timeline objects from
+parsed RPP projects.
 """
 
+import math
+
 import opentimelineio as otio
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.config import DEFAULTS
+from otio_rpp_adapter.diagnostics import location_for
 from otio_rpp_adapter.builders.track_builder import convert_track
 from otio_rpp_adapter.effects import create_timeline_metadata
-from otio_rpp_adapter.utils import find_all
+from otio_rpp_adapter.timecode import read_timecode
+from otio_rpp_adapter.utils import find_all, get_element, get_value, to_float
 
 
-def get_frame_rate(project: rpp.Element) -> float:
-    """
-    Extract the frame rate from the project.
-
-    Reaper projects don't have a direct frame rate setting, but we can
-    infer it or use a default. For video projects, common rates are
-    24, 25, 30, 48, 50, 60 fps.
-
-    Args:
-        project: The root REAPER_PROJECT element.
-
-    Returns:
-        Frame rate as a float (default 24.0).
-    """
-    # Default to 24 fps for video projects
-    return DEFAULTS.FRAME_RATE
+def get_frame_rate(project: Element) -> float:
+    """Read the project ruler frame rate."""
+    return read_timecode(project)[0]
 
 
 def create_timeline_from_project(
-    project: rpp.Element,
+    project: Element,
     frame_rate: float,
+    location: str = "RPP",
 ) -> otio.schema.Timeline:
     """
     Create an OTIO Timeline from a parsed RPP project.
@@ -49,6 +42,9 @@ def create_timeline_from_project(
         An OTIO Timeline object.
     """
     timeline = otio.schema.Timeline(name="")
+    start = to_float(get_value(project, "PROJOFFS"))
+    if math.isfinite(start) and get_element(project, "PROJOFFS") is not None:
+        timeline.global_start_time = otio.opentime.RationalTime(start * frame_rate, frame_rate)
 
     # Set metadata - Resolve_OTIO must be preserved
     timeline.metadata.update(create_timeline_metadata())
@@ -62,22 +58,32 @@ def create_timeline_from_project(
         "ProjectVersion": project_version,
         "ReaperVersion": reaper_version,
         "Timestamp": timestamp,
+        "DropFrame": read_timecode(project)[1],
     }
 
     # Process all tracks in the project
     tracks = find_all(project, "TRACK")
 
-    for track_element in tracks:
-        # Convert the video track
-        video_track = convert_track(track_element, frame_rate, is_audio_track=False)
-        if video_track is not None:
-            timeline.tracks.append(video_track)
-
-            # Create a corresponding audio track with the same name
-            audio_track = convert_track(track_element, frame_rate, is_audio_track=True)
-            if audio_track is not None:
-                # Set audio track kind
-                audio_track.kind = otio.schema.TrackKind.Audio
-                timeline.tracks.append(audio_track)
+    for index, track_element in enumerate(tracks):
+        if not isinstance(track_element, Element):
+            continue
+        extension = get_element(track_element, "EXT")
+        track_location = location_for(location, "TRACK", index, get_value(track_element, "NAME", ""))
+        kind = get_value(extension, "OTIO_RPP_ADAPTER_KIND") if isinstance(extension, Element) else None
+        if kind in (DEFAULTS.TRACK_KIND_AUDIO, DEFAULTS.TRACK_KIND_VIDEO):
+            track = convert_track(track_element, frame_rate, kind == DEFAULTS.TRACK_KIND_AUDIO, track_location)
+            track.kind = kind
+            track.metadata["RPP_OTIO"]["Kind"] = kind
+            timeline.tracks.append(track)
+            if get_value(extension, "OTIO_RPP_ADAPTER_COMPANION") != "1":
+                continue
+        else:
+            timeline.tracks.append(convert_track(track_element, frame_rate, location=track_location))
+        # Native REAPER projects use a paired audio track in the Resolve view.
+        # The editorial approximation is identical in both views. Report it
+        # once using the source track's location.
+        audio_track = convert_track(track_element, frame_rate, is_audio_track=True)
+        audio_track.metadata["RPP_OTIO"]["Companion"] = True
+        timeline.tracks.append(audio_track)
 
     return timeline

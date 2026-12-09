@@ -1,7 +1,8 @@
 """
 DaVinci Resolve OTIO Compatibility Layer.
 
-This package provides factory functions for creating Resolve-compatible effects.
+This package provides factory functions for creating
+Resolve-compatible effects.
 All Resolve_OTIO metadata must be preserved exactly as Resolve expects.
 
 Reference: resolve_otio_compatibility.md

@@ -76,9 +76,11 @@ def create_clip(
         An OTIO Clip object.
     """
     clip = otio.schema.Clip(name=item_data.name)
+    clip.enabled = not item_data.muted
 
     # Set source_range duration from item_data.length
-    # Note: For crossfade clips, length has already been adjusted in track_builder
+    # Note: For crossfade clips, length has already been adjusted
+    #       in track_builder
     duration = item_data.length
 
     # Set source_range (the portion of the media used)
@@ -111,7 +113,7 @@ def create_clip(
         "SourceType": item_data.source_type,
     }
 
-    # Store fade information if available (convert to dict for metadata)
+    # Store fade information if available
     if item_data.fade_in:
         clip.metadata["RPP_OTIO"]["FadeIn"] = _fade_data_to_dict(item_data.fade_in)  # type: ignore[index]
     if item_data.fade_out:
@@ -122,8 +124,6 @@ def create_clip(
     for effect in effects_list:
         clip.effects.append(effect)
 
-    if item_data.name == "Fade_in_out":
-        __import__("ipdb").set_trace()
     # Apply fade parameters to Video Faders effect
     if item_data.fade_in or item_data.fade_out:
         apply_fades_to_clip(clip, item_data.fade_in, item_data.fade_out)
