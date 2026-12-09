@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["maturin==1.13.2"]
+build-backend = "maturin"
 
 [project]
 name = "otio-rpp-adapter"
@@ -13,9 +13,7 @@ description = "OpenTimelineIO Reaper project file (.rpp) adapter"
 readme = "README.md"
 requires-python = ">=3.7"
 dependencies = [
-  "rpp",
   "opentimelineio >= 0.17.0",
-  "types-opentimelineio>=0.17.0.1",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -26,7 +24,11 @@ classifiers = [
     "Topic :: Multimedia :: Video :: Non-Linear Editor",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "License :: OSI Approved :: Apache Software License",
-    "Operating System :: OS Independent",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
     "Natural Language :: English"
 ]
 keywords = ["film", "tv", "editing", "editorial", "edit", "non-linear", "time", "otio", "otio-adapter"]
@@ -38,21 +40,23 @@ keywords = ["film", "tv", "editing", "editorial", "edit", "non-linear", "time", 
 [project.entry-points."opentimelineio.plugins"]
 otio_rpp_adapter = "otio_rpp_adapter"
 
-[tool.hatch.build.targets.sdist]
-# Ensure the sdist includes a setup.py for older pip versions
-support-legacy = true
-exclude = [".github"]
-
-[tool.uv.sources]
-rpp = { git = "https://github.com/drunkenQCat/rpp.git", branch = "master" }
+[tool.maturin]
+python-source = "src"
+module-name = "otio_rpp_adapter._rpp_native"
+locked = true
+include = [
+    { path = "native/rpp-parser/Cargo.toml", format = "sdist" },
+    { path = "native/rpp-parser/README.md", format = "sdist" },
+    { path = "native/rpp-parser/src/**/*.rs", format = "sdist" },
+    { path = "LICENSE-APACHE-20", format = ["sdist", "wheel"] },
+]
+exclude = ["native/rpp-parser/.git", ".benchmark-cache/**/*", ".migration-check/**/*", "benchmarks/**/*"]
 
 [dependency-groups]
 dev = [
-    "ipdb>=0.13.13",
-    "ipython>=7.34.0",
     "pyright>=1.1.408",
     "pytest>=7.4.4",
     "pytest-cov>=4.1.0",
-    "reapy-boost>=0.10.201",
     "ruff>=0.15.5",
+    "types-opentimelineio>=0.17.0.1",
 ]

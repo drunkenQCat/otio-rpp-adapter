@@ -1,0 +1,112 @@
+name: Build and test packages
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  wheels:
+    name: Wheel (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux-x64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, manylinux: "2_28"}
+          - {platform: windows-x64, os: windows-2022, target: x86_64-pc-windows-msvc}
+          - {platform: macos-x64, os: macos-15-intel, target: x86_64-apple-darwin}
+          - {platform: macos-arm64, os: macos-15, target: aarch64-apple-darwin}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build locked abi3 wheel
+        uses: PyO3/maturin-action@423a6347767a8b16e65c2a7a7042e4a921528da8 # v1
+        with:
+          rust-toolchain: "1.95.0"
+          maturin-version: "v1.13.2"
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+        env:
+          MACOSX_DEPLOYMENT_TARGET: ${{ matrix.platform == 'macos-x64' && '10.14' || '11.0' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.platform }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  installed:
+    name: Installed wheel (${{ matrix.platform }}, Python ${{ matrix.python }})
+    needs: wheels
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+        platform: [linux-x64, windows-x64, macos-x64]
+        include:
+          - {platform: linux-x64, os: ubuntu-22.04}
+          - {platform: windows-x64, os: windows-2022}
+          - {platform: macos-x64, os: macos-15-intel}
+          - {platform: macos-arm64, os: macos-15, python: "3.10"}
+          - {platform: macos-arm64, os: macos-15, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-${{ matrix.platform }}
+          path: dist
+      - name: Install the tested wheel
+        run: python -m pip install dist/*.whl pytest==7.4.4
+      - name: Verify installed dependencies and public OTIO entry points
+        run: |
+          python -m pip check
+          python tests/check_package.py installed
+          python -m pytest -q
+
+  source:
+    name: Source distribution and dependency audit
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check locks and build the source distribution
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          python -m pip install maturin==1.13.2 uv==0.9.21
+          uv lock --check
+          python tests/check_package.py source
+          cargo +1.95.0 test --locked -p rpp-parser
+          RUSTUP_TOOLCHAIN=1.95.0 maturin sdist --out dist
+          python tests/check_package.py sdist
+      - name: Install from the source archive in a clean directory
+        run: |
+          python -m venv "$RUNNER_TEMP/rpp-source"
+          source "$RUNNER_TEMP/rpp-source/bin/activate"
+          python -m pip install pytest==7.4.4
+          RUSTUP_TOOLCHAIN=1.95.0 python -m pip install "$GITHUB_WORKSPACE"/dist/*.tar.gz
+          cd "$RUNNER_TEMP"
+          python -m pip check
+          python "$GITHUB_WORKSPACE/tests/check_package.py" installed
+          python -m pytest -q "$GITHUB_WORKSPACE/tests/test_rpp_adapter.py"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error

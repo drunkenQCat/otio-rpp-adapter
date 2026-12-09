@@ -2,7 +2,7 @@
 Tests for the utils module.
 """
 
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.utils import (
     get_value,
@@ -18,13 +18,13 @@ class TestFindAll:
 
     def test_find_all_elements(self):
         """Test finding all matching elements."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("ITEM", [], []),
-                rpp.Element("ITEM", [], []),
-                rpp.Element("NAME", ["Test"]),
+                Element("ITEM", [], []),
+                Element("ITEM", [], []),
+                Element("NAME", ["Test"]),
             ],
         )
 
@@ -34,11 +34,11 @@ class TestFindAll:
 
     def test_find_all_no_matches(self):
         """Test finding elements with no matches."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test"]),
+                Element("NAME", ["Test"]),
             ],
         )
 
@@ -58,12 +58,12 @@ class TestGetElement:
 
     def test_get_element_found(self):
         """Test getting an existing element."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test Track"]),
-                rpp.Element("ITEM", [], []),
+                Element("NAME", ["Test Track"]),
+                Element("ITEM", [], []),
             ],
         )
 
@@ -74,11 +74,11 @@ class TestGetElement:
 
     def test_get_element_not_found(self):
         """Test getting a non-existing element."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test"]),
+                Element("NAME", ["Test"]),
             ],
         )
 
@@ -94,7 +94,7 @@ class TestGetElement:
 
     def test_get_element_list_child(self):
         """Test getting element that is a list."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
@@ -114,11 +114,11 @@ class TestGetValue:
 
     def test_get_value_found(self):
         """Test getting an existing value."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test Track"]),
+                Element("NAME", ["Test Track"]),
             ],
         )
 
@@ -128,11 +128,11 @@ class TestGetValue:
 
     def test_get_value_not_found(self):
         """Test getting a non-existing value."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test"]),
+                Element("NAME", ["Test"]),
             ],
         )
 
@@ -142,7 +142,7 @@ class TestGetValue:
 
     def test_get_value_default(self):
         """Test getting value with default."""
-        element = rpp.Element("TRACK", ["{123}"], [])
+        element = Element("TRACK", ["{123}"], [])
 
         value = get_value(element, "POSITION", default=0.0)
 
@@ -156,7 +156,7 @@ class TestGetValue:
 
     def test_get_value_list_child(self):
         """Test getting value from list child."""
-        element = rpp.Element(
+        element = Element(
             "TRACK",
             ["{123}"],
             [

@@ -2,9 +2,10 @@
 Item element parser.
 """
 
+import math
 from typing import Any, Optional
 
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.models import ItemData, FadeData
 from otio_rpp_adapter.config import DEFAULTS
@@ -12,7 +13,7 @@ from otio_rpp_adapter.parsers.source_parser import parse_source_element
 from otio_rpp_adapter.utils import find_all, get_value, to_float, to_str
 
 
-def parse_item_data(item_element: rpp.Element) -> ItemData:
+def parse_item_data(item_element: Element) -> ItemData:
     """
     Parse an RPP ITEM element and extract all relevant data.
 
@@ -41,6 +42,7 @@ def parse_item_data(item_element: rpp.Element) -> ItemData:
         get_value(item_element, "SOFFS"),
         DEFAULTS.SOURCE_OFFSET,
     )
+    data.muted = to_float(get_value(item_element, "MUTE"), 0.0) != 0
 
     # Get source information
     source_elements = find_all(item_element, "SOURCE")
@@ -101,8 +103,8 @@ def parse_fade_parameters(value: Any) -> Optional[FadeData]:
         return None
 
     try:
-        # Handle rpp.Element format (tests use this)
-        if isinstance(value, rpp.Element):
+        # Handle Element format (tests use this)
+        if isinstance(value, Element):
             # Skip the tag name and use the attrib list
             parts = value.attrib[1:] if len(value.attrib) > 1 else value.attrib
         elif isinstance(value, list):
@@ -121,6 +123,9 @@ def parse_fade_parameters(value: Any) -> Optional[FadeData]:
             paired_item_preset = float(parts[4])  # [4] 配对 item preset
             crossfade_curve = float(parts[5])  # [5] crossfade curve
             original_fade_curve = float(parts[6])  # [6] 原始 fade curve
+
+            if not all(math.isfinite(float(part)) for part in parts[:7]):
+                return None
 
             # 判断是否是 crossfade 状态：crossfade_length > 0
             is_crossfade = crossfade_length > 0

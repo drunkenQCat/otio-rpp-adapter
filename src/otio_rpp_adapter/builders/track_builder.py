@@ -5,20 +5,19 @@ This module handles the conversion of RPP TRACK elements to
 OTIO Track objects.
 """
 
-from otio_rpp_adapter.models import ItemData
-
-from typing import List, Optional, Tuple
+import math
+from typing import List, Tuple
 
 import opentimelineio as otio
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.config import DEFAULTS
 from otio_rpp_adapter.builders.clip_builder import create_clip, create_gap
 from otio_rpp_adapter.effects import create_track_metadata
-from otio_rpp_adapter.utils import find_all, get_value, to_str
+from otio_rpp_adapter.utils import find_all, get_element, get_value, to_float, to_str
 
 
-def _determine_track_kind(track_element: rpp.Element) -> str:
+def _determine_track_kind(track_element: Element) -> str:
     """
     Determine if a track is Video or Audio based on its items.
 
@@ -60,6 +59,7 @@ def _build_track_with_gaps(
     track: otio.core.Track,
     item_data: List[Tuple[float, float, otio.schema.Clip]],
     frame_rate: float,
+    location: str = "",
 ) -> None:
     """
     Build a track by adding items with gaps between them.
@@ -73,10 +73,15 @@ def _build_track_with_gaps(
 
     for position, length, clip in item_data:
         # Add gap if there's space before this item
-        if position > current_time:
+        if position > current_time + 1e-9:
             gap_duration = position - current_time
             gap = create_gap(gap_duration, frame_rate)
             track.append(gap)
+        elif location and position < current_time - 1e-9:
+            raise ValueError(
+                f"{location}: ITEM {clip.name!r} at {position:g}s overlaps an item "
+                "without a representable crossfade"
+            )
 
         # Add the clip
         track.append(clip)
@@ -84,10 +89,11 @@ def _build_track_with_gaps(
 
 
 def convert_track(
-    track_element: rpp.Element,
+    track_element: Element,
     frame_rate: float,
     is_audio_track: bool = False,
-) -> Optional[otio.core.Track]:
+    location: str = "",
+) -> otio.core.Track:
     """
     Convert an RPP TRACK element to an OTIO Track.
 
@@ -116,6 +122,7 @@ def convert_track(
 
     # Create the track
     track = otio.core.Track(name=track_name, kind=track_kind)
+    track.enabled = to_float(get_value(track_element, "MUTESOLO"), 0.0) == 0
 
     # Set metadata - Resolve_OTIO must be preserved
     track.metadata.update(create_track_metadata())
@@ -130,22 +137,18 @@ def convert_track(
     # Process all items in the track
     items = find_all(track_element, "ITEM")
 
-    if not items:
-        # Empty track - return it anyway
-        return track
-
     # Parse all items into ItemData objects
     from otio_rpp_adapter.parsers.item_parser import parse_item_data
 
-    item_data_list: list[ItemData] = []
-    for item in items:
-        item_data = parse_item_data(item)
-        item_data_list.append(item_data)
+    item_data_list = sorted(
+        (parse_item_data(item) for item in items if isinstance(item, Element)),
+        key=lambda item: item.position,
+    )
 
     # Detect crossfades and adjust clip source_ranges
     from otio_rpp_adapter.builders.crossfade import detect_transitions
 
-    transitions = detect_transitions(item_data_list, frame_rate)
+    transitions = detect_transitions(item_data_list, frame_rate, location)
 
     # Adjust clip durations for crossfades
     # For each crossfade, both clips lose half the transition duration
@@ -166,8 +169,11 @@ def convert_track(
             # After: source_offset_new = source_offset + half_transition
             clip_b = item_data_list[transition.next_clip_index]
             clip_b.length = clip_b.length - half_transition_seconds
+            clip_b.position += half_transition_seconds
             # Adjust source_offset to shift the source out point
-            clip_b.source_offset = clip_b.source_offset + half_transition_seconds
+            clip_b.source_offset += half_transition_seconds
+            if location and min(clip_a.length, clip_b.length) <= 0:
+                raise ValueError(f"{location}: crossfade consumes ITEM {clip_a.name!r} or {clip_b.name!r}")
 
     # Convert all items to Clips
     clip_data_list: List[Tuple[float, float, otio.schema.Clip]] = []
@@ -182,7 +188,13 @@ def convert_track(
     clip_data_list.sort(key=lambda x: x[0])
 
     # Build the track with gaps between items
-    _build_track_with_gaps(track, clip_data_list, frame_rate)
+    _build_track_with_gaps(track, clip_data_list, frame_rate, location)
+    extension = get_element(track_element, "EXT")
+    if isinstance(extension, Element):
+        end = to_float(get_value(extension, "OTIO_RPP_ADAPTER_END"))
+        current_end = track.duration().to_seconds()
+        if math.isfinite(end) and end > current_end + 1e-9:
+            track.append(create_gap(end - current_end, frame_rate))
 
     # Insert transitions into the track
     from otio_rpp_adapter.builders.crossfade import insert_transitions_into_track

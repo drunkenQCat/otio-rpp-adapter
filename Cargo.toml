@@ -1,0 +1,15 @@
+[package]
+name = "otio-rpp-adapter"
+version = "0.0.1"
+edition = "2021"
+rust-version = "1.95"
+license = "Apache-2.0"
+
+[lib]
+name = "_rpp_native"
+path = "native/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "=0.27.2", features = ["extension-module", "abi3-py37"] }
+rpp-parser = { path = "native/rpp-parser" }

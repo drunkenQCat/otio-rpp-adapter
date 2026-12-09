@@ -11,14 +11,17 @@ Transition Types:
 3. Crossfade: Overlapping clips with FADEOUT/FADEIN
 """
 
+from __future__ import annotations
+
 from opentimelineio.core import Composable
 
 import math
 from dataclasses import dataclass
-from typing import List, Literal, Optional
+from typing import List, Optional
 from collections import defaultdict
 
 import opentimelineio as otio
+from otio_rpp_adapter.diagnostics import warn_loss
 
 from otio_rpp_adapter.models import ItemData, FadeData
 
@@ -44,7 +47,7 @@ class TransitionData:
         fade_params: Original RPP fade parameters
     """
 
-    transition_type: Literal["fade_in", "fade_out", "crossfade"]
+    transition_type: str
     duration_seconds: float
     duration_frames: int
     in_offset_frames: int
@@ -69,6 +72,7 @@ class TransitionData:
 def detect_transitions(
     item_data_list: List[ItemData],
     frame_rate: float,
+    location: str = "",
 ) -> List[TransitionData]:
     """
     Detect transitions (fade in/out/crossfade) from item data.
@@ -155,9 +159,14 @@ def detect_transitions(
                         has_fade_in = next_item.fade_in and next_item.fade_in.enabled
 
                         if has_fade_in:
-                            # Create Crossfade transition
-                            # Crossfade duration 使用 crossfade_length
-                            crossfade_duration = crossfade_length
+                            # The actual overlap fixes the edit geometry.
+                            crossfade_duration = item_end - next_item.position
+                            if location and not math.isclose(crossfade_duration, crossfade_length, abs_tol=1e-9):
+                                warn_loss(
+                                    location,
+                                    f"ITEM {item.name!r} → {next_item.name!r}: "
+                                    "fade duration differs from item overlap; using the actual overlap",
+                                )
 
                             # Calculate transition duration in frames
                             duration_frames_exact = crossfade_duration * frame_rate
@@ -178,8 +187,8 @@ def detect_transitions(
                                 transition_type="crossfade",
                                 duration_seconds=crossfade_duration,
                                 duration_frames=duration_frames,
-                                in_offset_frames=duration_frames,
-                                out_offset_frames=duration_frames,
+                                in_offset_frames=duration_frames_exact / 2,
+                                out_offset_frames=duration_frames_exact / 2,
                                 clip_index=i,
                                 next_clip_index=i + 1,
                                 fade_params=item.fade_out,
@@ -385,8 +394,6 @@ def insert_transitions_into_track(
 
         # Insert fade_out/crossfade transitions (after the clip)
         fade_out_ts = [t for t in ts if t.transition_type in ["fade_out", "crossfade"]]
-        if clip_index == 4:
-            __import__("ipdb").set_trace()
         for t in fade_out_ts:
             transition = create_transition(t, frame_rate)
             children.insert(clip_track_index + 1, transition)

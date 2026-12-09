@@ -11,6 +11,7 @@ This adapter enables interoperability between [Reaper](https://www.reaper.fm/) (
 ## Features
 
 - **Read RPP Files**: Parse Reaper project files and convert them to OTIO timelines
+- **Write RPP Files**: Convert OTIO timelines to editable REAPER projects
 - **DaVinci Resolve Compatibility**: Generates Resolve-compatible OTIO with standard video effects and Fairlight audio effects
 - **Track Conversion**: Converts Reaper tracks to OTIO tracks (both video and audio)
 - **Clip Support**: Extracts clip timing, media references, and metadata
@@ -22,15 +23,17 @@ This adapter enables interoperability between [Reaper](https://www.reaper.fm/) (
 
 ### Requirements
 
-- Python >= 3.7
-- OpenTimelineIO >= 0.17.0
-- rpp >= 0.5
+- CPython 3.7 or newer with a compatible OpenTimelineIO >= 0.17.0 installation.
+- Source installs require Rust 1.95 and Cargo. A checkout uses the pinned
+  [parser fork](https://github.com/drunkenQCat/rpp-parser) via a Git submodule.
+  Source distributions bundle its build inputs and need no Git metadata.
+  Cargo dependency versions are locked in `Cargo.lock`.
 
 ### Using uv (Recommended)
 
 ```bash
 # Clone the repository
-git clone https://github.com/drunkenQCat/otio-rpp-adapter.git
+git clone --recurse-submodules https://github.com/drunkenQCat/otio-rpp-adapter.git
 cd otio-rpp-adapter
 
 # Install with uv
@@ -43,7 +46,7 @@ uv pip install -e .
 ### Using pip
 
 ```bash
-pip install otio-rpp-adapter
+python -m pip install .
 ```
 
 ## Usage
@@ -77,7 +80,61 @@ for track in timeline.tracks:
 
 # Write to OTIO file
 timeline.write_to_file("output.otio")
+
+# Write an editable REAPER project using the OTIO plugin
+otio.adapters.write_to_file(timeline, "output.rpp", "rpp_adapter")
+project_text = otio.adapters.write_to_string(timeline, "rpp_adapter")
 ```
+
+### Conversion scope
+
+The adapter maps flat tracks with clips and gaps. The project SMPTE frame rate
+and start offset map to OTIO timecode, while item positions, lengths and source
+offsets stay in seconds. The writer supports external file references, missing
+media placeholders, item fade parameters and symmetric SMPTE dissolves.
+Leading and interior gaps become spacing between items. Track kind, trailing
+gap duration and the Resolve audio companion flag use REAPER track extension
+data. Unchanged companions from a REAPER import become a single physical track.
+
+The native codec can parse unknown blocks and preserve pipe-prefixed text in its
+private tree. Conversion through OTIO emits a located `RPPConversionWarning`
+for omitted data such as automation, FX, MIDI event data, alternate takes and
+routing. A simple nested parallel stack is flattened into project tracks.
+Unsupported nested items within a track become gaps of the same duration.
+Asymmetric dissolves use the shorter handle on both sides, preserving the edit
+point. A dissolve with no usable overlap becomes a hard cut.
+
+The adapter raises a located `ValueError` for source timing it cannot map
+reliably, including retimed clips or tracks, trimmed tracks, invalid item
+timing, and overlaps in RPP without a representable crossfade. REAPER
+`LENGTH` is the item duration on the project timeline, while `SOFFS` is a
+source-media offset. OTIO `LinearTimeWarp.time_scalar` changes playback speed
+without modifying the item's reported duration. Mapping both clocks and
+their transition handles is deferred. This version rejects non-unit REAPER
+`PLAYRATE` and active OTIO time effects with a diagnostic.
+
+The ruler supports integer and NTSC fractional frame rates, with the
+REAPER drop-frame flag carried in adapter metadata. Mixed clip rates are
+converted to the project rate. Media files are referenced in place. A file URI is
+converted to a local path, and an unquoted path with spaces must be quoted in the
+input RPP. Token values with line breaks or with all three RPP quote delimiters
+when quoting is necessary cannot be serialized.
+
+UTF-8 input accepts an optional BOM, LF or CRLF, internal blank lines and
+tab-separated fields. Structurally invalid input, including projects beyond
+128 levels of block nesting, raises `ValueError` through both public read
+entry points. A valid empty project still imports as an empty timeline.
+
+### Building packages
+
+`git submodule update --init` prepares an existing checkout. The commands
+`python -m pip install .` and `python -m pip install <sdist>` use the same pinned
+Maturin backend and Cargo lock. GitHub Actions builds CPython `cp37-abi3` wheels
+for Windows x86-64, manylinux 2.28 x86-64, and macOS Intel and Apple Silicon. It
+installs those wheels in clean jobs through Python 3.13, including the original
+3.7–3.11 matrix on x86-64, and independently installs the source archive. Other
+architectures require a compatible Rust toolchain and OpenTimelineIO build.
+Pull requests and releases call the same package workflow.
 
 ### Reading from String
 
@@ -191,7 +248,8 @@ uv run pyright src/
 ### Data Flow
 
 ```
-RPP File → rpp library → RPP Elements → Parsers → Models → Builders → OTIO Timeline
+RPP file → native Rust parser → private tree → parsers and builders → OTIO timeline
+OTIO timeline → project writer → private tree → native Rust serializer → RPP file
 ```
 
 ### Key Components
@@ -227,7 +285,6 @@ The adapter generates OTIO files compatible with DaVinci Resolve by:
 
 ## Limitations
 
-- **Write Support**: Currently read-only; write_to_string() is a placeholder
 - **MIDI Support**: MIDI sources are recognized but not fully processed
 - **Effects**: Only standard Resolve effects are generated; RPP effects are not preserved
 - **Markers**: Not yet implemented

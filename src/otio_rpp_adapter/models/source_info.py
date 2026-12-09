@@ -2,7 +2,7 @@
 Source type information data model.
 """
 
-import os
+import ntpath
 from dataclasses import dataclass
 
 from otio_rpp_adapter.config import MEDIA_TYPES_CONFIG
@@ -33,4 +33,4 @@ class SourceTypeInfo:
     @property
     def filename(self) -> str:
         """Get the filename from the file path."""
-        return os.path.basename(self.file_path) if self.file_path else ""
+        return ntpath.basename(self.file_path)

@@ -5,13 +5,13 @@ This module provides low-level utilities for accessing RPP elements
 and converting values to proper types.
 """
 
-from typing import Any, List, Optional
+from typing import Any, List, Optional, Union
 
-import rpp
+from otio_rpp_adapter._tree import Element
 
 
 def get_value(
-    element: Optional[rpp.Element],
+    element: Optional[Element],
     tag: str,
     default: Any = None,
 ) -> Any:
@@ -37,13 +37,13 @@ def get_value(
 
     if isinstance(child, list):
         return child[1] if len(child) > 1 else default
-    elif isinstance(child, rpp.Element):
+    elif isinstance(child, Element):
         return child.attrib[0] if child.attrib else default
     return default
 
 
 def get_element(
-    element: Optional[rpp.Element],
+    element: Optional[Element],
     tag: str,
 ) -> Optional[Any]:
     """
@@ -62,15 +62,15 @@ def get_element(
     for child in element.children:
         if isinstance(child, list) and len(child) > 0 and child[0] == tag:
             return child
-        elif isinstance(child, rpp.Element) and child.tag == tag:
+        elif isinstance(child, Element) and child.tag == tag:
             return child
     return None
 
 
 def find_all(
-    element: Optional[rpp.Element],
+    element: Optional[Element],
     tag: str,
-) -> List[rpp.Element]:
+) -> List[Union[Element, list]]:
     """
     Find all child elements with the given tag.
 
@@ -83,7 +83,12 @@ def find_all(
     """
     if element is None:
         return []
-    return element.findall(tag)
+    return [
+        child
+        for child in element.children
+        if (isinstance(child, Element) and child.tag == tag)
+        or (isinstance(child, list) and child and child[0] == tag)
+    ]
 
 
 def to_float(value: Any, default: float = 0.0) -> float:

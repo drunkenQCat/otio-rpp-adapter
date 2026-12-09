@@ -2,7 +2,7 @@
 Tests for the source parser module.
 """
 
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.parsers.source_parser import parse_source_element
 from otio_rpp_adapter.models.source_info import SourceTypeInfo
@@ -30,8 +30,8 @@ class TestParseSourceElement:
 
     def test_video_source(self):
         """Test VIDEO source parsing."""
-        # Simulate rpp.Element with VIDEO type
-        source = rpp.Element("SOURCE", ["VIDEO"])
+        # Simulate Element with VIDEO type
+        source = Element("SOURCE", ["VIDEO"])
         result = parse_source_element(source)
 
         assert result.source_type == "VIDEO"
@@ -40,7 +40,7 @@ class TestParseSourceElement:
 
     def test_wav_source(self):
         """Test WAV source parsing."""
-        source = rpp.Element("SOURCE", ["WAV"])
+        source = Element("SOURCE", ["WAV"])
         result = parse_source_element(source)
 
         assert result.source_type == "WAV"
@@ -49,7 +49,7 @@ class TestParseSourceElement:
 
     def test_mp3_source(self):
         """Test MP3 source parsing."""
-        source = rpp.Element("SOURCE", ["MP3"])
+        source = Element("SOURCE", ["MP3"])
         result = parse_source_element(source)
 
         assert result.source_type == "MP3"
@@ -58,8 +58,8 @@ class TestParseSourceElement:
     def test_source_with_file_path(self):
         """Test source with FILE element."""
         # Create nested structure: SOURCE -> FILE
-        file_elem = rpp.Element("FILE", ["Audio Files\\test.mp4"])
-        source = rpp.Element("SOURCE", ["VIDEO"], [file_elem])
+        file_elem = Element("FILE", ["Audio Files\\test.mp4"])
+        source = Element("SOURCE", ["VIDEO"], [file_elem])
         result = parse_source_element(source)
 
         assert result.source_type == "VIDEO"
@@ -68,7 +68,7 @@ class TestParseSourceElement:
 
     def test_source_without_file_path(self):
         """Test source without FILE element."""
-        source = rpp.Element("SOURCE", ["VIDEO"])
+        source = Element("SOURCE", ["VIDEO"])
         result = parse_source_element(source)
 
         assert result.source_type == "VIDEO"
@@ -77,8 +77,8 @@ class TestParseSourceElement:
 
     def test_source_with_windows_path(self):
         """Test source with Windows file path."""
-        file_elem = rpp.Element("FILE", ["C:\\Users\\test\\Audio Files\\file.mp4"])
-        source = rpp.Element("SOURCE", ["VIDEO"], [file_elem])
+        file_elem = Element("FILE", ["C:\\Users\\test\\Audio Files\\file.mp4"])
+        source = Element("SOURCE", ["VIDEO"], [file_elem])
         result = parse_source_element(source)
 
         assert result.file_path == "C:\\Users\\test\\Audio Files\\file.mp4"
@@ -86,8 +86,8 @@ class TestParseSourceElement:
 
     def test_source_with_unix_path(self):
         """Test source with Unix file path."""
-        file_elem = rpp.Element("FILE", ["/home/user/audio/file.wav"])
-        source = rpp.Element("SOURCE", ["WAV"], [file_elem])
+        file_elem = Element("FILE", ["/home/user/audio/file.wav"])
+        source = Element("SOURCE", ["WAV"], [file_elem])
         result = parse_source_element(source)
 
         assert result.file_path == "/home/user/audio/file.wav"
@@ -95,8 +95,8 @@ class TestParseSourceElement:
 
     def test_source_with_relative_path(self):
         """Test source with relative file path."""
-        file_elem = rpp.Element("FILE", ["Audio Files\\recording.wav"])
-        source = rpp.Element("SOURCE", ["WAV"], [file_elem])
+        file_elem = Element("FILE", ["Audio Files\\recording.wav"])
+        source = Element("SOURCE", ["WAV"], [file_elem])
         result = parse_source_element(source)
 
         assert result.file_path == "Audio Files\\recording.wav"
@@ -113,7 +113,7 @@ class TestParseSourceElement:
 
     def test_unknown_source_type(self):
         """Test unknown source type handling."""
-        source = rpp.Element("SOURCE", ["UNKNOWN_TYPE"])
+        source = Element("SOURCE", ["UNKNOWN_TYPE"])
         result = parse_source_element(source)
 
         assert result.source_type == "UNKNOWN_TYPE"

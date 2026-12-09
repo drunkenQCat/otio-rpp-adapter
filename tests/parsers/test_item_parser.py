@@ -2,7 +2,7 @@
 Tests for the item parser module.
 """
 
-import rpp
+from otio_rpp_adapter._tree import Element
 
 from otio_rpp_adapter.parsers.item_parser import parse_item_data, parse_fade_parameters
 from otio_rpp_adapter.models.item_data import ItemData
@@ -13,13 +13,13 @@ class TestParseItemData:
 
     def test_basic_item_parsing(self):
         """Test basic ITEM element parsing."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("NAME", ["Test Clip"]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("NAME", ["Test Clip"]),
             ],
         )
 
@@ -32,12 +32,12 @@ class TestParseItemData:
 
     def test_item_with_position_and_length(self):
         """Test ITEM with position and length values."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [10.5]),
-                rpp.Element("LENGTH", [2.5]),
+                Element("POSITION", [10.5]),
+                Element("LENGTH", [2.5]),
             ],
         )
 
@@ -48,13 +48,13 @@ class TestParseItemData:
 
     def test_item_with_source_offset(self):
         """Test ITEM with source offset (SOFFS)."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("SOFFS", [0.625]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("SOFFS", [0.625]),
             ],
         )
 
@@ -64,13 +64,13 @@ class TestParseItemData:
 
     def test_item_with_name(self):
         """Test ITEM with name."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("NAME", ["Film Grain-.mp4"]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("NAME", ["Film Grain-.mp4"]),
             ],
         )
 
@@ -80,18 +80,18 @@ class TestParseItemData:
 
     def test_item_with_source_file(self):
         """Test ITEM with SOURCE FILE element."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("NAME", ["test.mp4"]),
-                rpp.Element(
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("NAME", ["test.mp4"]),
+                Element(
                     "SOURCE",
                     ["VIDEO"],
                     [
-                        rpp.Element("FILE", ["Audio Files\\test.mp4"]),
+                        Element("FILE", ["Audio Files\\test.mp4"]),
                     ],
                 ),
             ],
@@ -104,17 +104,17 @@ class TestParseItemData:
 
     def test_item_without_name_uses_filename(self):
         """Test ITEM without name uses filename as fallback."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element(
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element(
                     "SOURCE",
                     ["VIDEO"],
                     [
-                        rpp.Element("FILE", ["Audio Files\\my_clip.mp4"]),
+                        Element("FILE", ["Audio Files\\my_clip.mp4"]),
                     ],
                 ),
             ],
@@ -128,13 +128,13 @@ class TestParseItemData:
     def test_item_with_fade_in(self):
         """Test ITEM with FADEIN element."""
         # FADEIN format: [tag, preset, original_fade_length, crossfade_length, ...]
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("FADEIN", ["FADEIN", 1.1, 0.0, 0.333, 0.0, 1.0, 0.0, 0.0]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("FADEIN", ["FADEIN", 1.1, 0.0, 0.333, 0.0, 1.0, 0.0, 0.0]),
             ],
         )
 
@@ -147,13 +147,13 @@ class TestParseItemData:
 
     def test_item_with_fade_out(self):
         """Test ITEM with FADEOUT element."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element(
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element(
                     "FADEOUT", ["FADEOUT", 1.1, 0.0, 0.333, 0.0, 1.0, 0.0, 0.0]
                 ),
             ],
@@ -167,13 +167,13 @@ class TestParseItemData:
 
     def test_item_with_crossfade(self):
         """Test ITEM with crossfade (crossfade_length > 0)."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [4.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element(
+                Element("POSITION", [4.0]),
+                Element("LENGTH", [1.0]),
+                Element(
                     "FADEOUT", ["FADEOUT", 1.1, 0.0, 0.333, 0.0, 1.0, 0.0, 0.0]
                 ),
             ],
@@ -187,13 +187,13 @@ class TestParseItemData:
 
     def test_item_without_fades(self):
         """Test ITEM without FADEIN/FADEOUT elements."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("NAME", ["No Fades"]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("NAME", ["No Fades"]),
             ],
         )
 
@@ -204,13 +204,13 @@ class TestParseItemData:
 
     def test_item_with_zero_fade(self):
         """Test ITEM with zero-length fade."""
-        item = rpp.Element(
+        item = Element(
             "ITEM",
             [],
             [
-                rpp.Element("POSITION", [0.0]),
-                rpp.Element("LENGTH", [1.0]),
-                rpp.Element("FADEIN", ["FADEIN", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
+                Element("POSITION", [0.0]),
+                Element("LENGTH", [1.0]),
+                Element("FADEIN", ["FADEIN", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]),
             ],
         )
 

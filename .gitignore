@@ -129,3 +129,5 @@ dmypy.json
 .pyre/
 tests/sample_data/Backups
 # vibe_analyzes
+/target/
+/.migration-check/

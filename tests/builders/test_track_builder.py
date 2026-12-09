@@ -2,7 +2,7 @@
 Tests for the track builder module.
 """
 
-import rpp
+from otio_rpp_adapter._tree import Element
 import opentimelineio as otio
 
 from otio_rpp_adapter.builders.track_builder import (
@@ -17,18 +17,18 @@ class TestDetermineTrackKind:
 
     def test_video_track_kind(self, default_frame_rate: float):
         """Test track with VIDEO items is detected as Video."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Video Track"]),
-                rpp.Element(
+                Element("NAME", ["Video Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("SOURCE", ["VIDEO"]),
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("SOURCE", ["VIDEO"]),
                     ],
                 ),
             ],
@@ -40,18 +40,18 @@ class TestDetermineTrackKind:
 
     def test_audio_track_kind(self, default_frame_rate: float):
         """Test track with WAV items is detected as Audio."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Audio Track"]),
-                rpp.Element(
+                Element("NAME", ["Audio Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("SOURCE", ["WAV"]),
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("SOURCE", ["WAV"]),
                     ],
                 ),
             ],
@@ -63,27 +63,27 @@ class TestDetermineTrackKind:
 
     def test_mixed_content_video_priority(self, default_frame_rate: float):
         """Test track with mixed content defaults to Video."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Mixed Track"]),
-                rpp.Element(
+                Element("NAME", ["Mixed Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("SOURCE", ["WAV"]),
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("SOURCE", ["WAV"]),
                     ],
                 ),
-                rpp.Element(
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [1.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("SOURCE", ["VIDEO"]),
+                        Element("POSITION", [1.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("SOURCE", ["VIDEO"]),
                     ],
                 ),
             ],
@@ -96,11 +96,11 @@ class TestDetermineTrackKind:
 
     def test_empty_track_kind(self, default_frame_rate: float):
         """Test empty track defaults to Video."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Empty Track"]),
+                Element("NAME", ["Empty Track"]),
             ],
         )
 
@@ -183,23 +183,23 @@ class TestConvertTrack:
 
     def test_track_conversion(self, default_frame_rate: float):
         """Test basic track conversion."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Test Track"]),
-                rpp.Element(
+                Element("NAME", ["Test Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("NAME", ["Clip 1"]),
-                        rpp.Element(
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("NAME", ["Clip 1"]),
+                        Element(
                             "SOURCE",
                             ["VIDEO"],
                             [
-                                rpp.Element("FILE", ["test.mp4"]),
+                                Element("FILE", ["test.mp4"]),
                             ],
                         ),
                     ],
@@ -215,11 +215,11 @@ class TestConvertTrack:
 
     def test_track_name(self, default_frame_rate: float):
         """Test track name is extracted correctly."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Film Grain"]),
+                Element("NAME", ["Film Grain"]),
             ],
         )
 
@@ -230,18 +230,18 @@ class TestConvertTrack:
 
     def test_track_kind(self, default_frame_rate: float):
         """Test track kind is set correctly."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Audio Track"]),
-                rpp.Element(
+                Element("NAME", ["Audio Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("SOURCE", ["WAV"]),
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("SOURCE", ["WAV"]),
                     ],
                 ),
             ],
@@ -254,11 +254,11 @@ class TestConvertTrack:
 
     def test_track_metadata(self, default_frame_rate: float):
         """Test track metadata is set."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{test-uuid}"],
             [
-                rpp.Element("NAME", ["Test Track"]),
+                Element("NAME", ["Test Track"]),
             ],
         )
 
@@ -272,11 +272,11 @@ class TestConvertTrack:
 
     def test_empty_track(self, default_frame_rate: float):
         """Test conversion of empty track (no items)."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Empty Track"]),
+                Element("NAME", ["Empty Track"]),
             ],
         )
 
@@ -288,39 +288,39 @@ class TestConvertTrack:
 
     def test_track_with_multiple_items(self, default_frame_rate: float):
         """Test track with multiple items."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Multi Clip Track"]),
-                rpp.Element(
+                Element("NAME", ["Multi Clip Track"]),
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [0.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("NAME", ["Clip 1"]),
-                        rpp.Element(
+                        Element("POSITION", [0.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("NAME", ["Clip 1"]),
+                        Element(
                             "SOURCE",
                             ["VIDEO"],
                             [
-                                rpp.Element("FILE", ["clip1.mp4"]),
+                                Element("FILE", ["clip1.mp4"]),
                             ],
                         ),
                     ],
                 ),
-                rpp.Element(
+                Element(
                     "ITEM",
                     [],
                     [
-                        rpp.Element("POSITION", [2.0]),
-                        rpp.Element("LENGTH", [1.0]),
-                        rpp.Element("NAME", ["Clip 2"]),
-                        rpp.Element(
+                        Element("POSITION", [2.0]),
+                        Element("LENGTH", [1.0]),
+                        Element("NAME", ["Clip 2"]),
+                        Element(
                             "SOURCE",
                             ["VIDEO"],
                             [
-                                rpp.Element("FILE", ["clip2.mp4"]),
+                                Element("FILE", ["clip2.mp4"]),
                             ],
                         ),
                     ],
@@ -336,11 +336,11 @@ class TestConvertTrack:
 
     def test_audio_track_flag(self, default_frame_rate: float):
         """Test track conversion with is_audio_track flag."""
-        track_element = rpp.Element(
+        track_element = Element(
             "TRACK",
             ["{123}"],
             [
-                rpp.Element("NAME", ["Audio Track"]),
+                Element("NAME", ["Audio Track"]),
             ],
         )
 

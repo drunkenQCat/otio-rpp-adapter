@@ -45,3 +45,4 @@ class ItemData:
     source_type: str = ""
     fade_in: Optional[FadeData] = None
     fade_out: Optional[FadeData] = None
+    muted: bool = False
