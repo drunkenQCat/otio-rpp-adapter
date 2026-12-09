@@ -69,6 +69,15 @@ class TransitionData:
 # =============================================================================
 
 
+def has_crossfade(left: ItemData, right: ItemData) -> bool:
+    """Check the fade flags used for a two-item REAPER crossfade."""
+    return bool(
+        left.fade_out and left.fade_out.enabled and left.fade_out.is_crossfade
+        and left.fade_out.crossfade_length > 0
+        and right.fade_in and right.fade_in.enabled
+    )
+
+
 def detect_transitions(
     item_data_list: List[ItemData],
     frame_rate: float,
@@ -154,11 +163,9 @@ def detect_transitions(
                     next_item = item_data_list[i + 1]
                     # 检查是否真的有重叠
                     item_end = item.position + item.length
-                    if next_item.position < item_end:
+                    if next_item.position < item_end - 1e-9:
                         # 真正的 crossfade：两个 clip 重叠
-                        has_fade_in = next_item.fade_in and next_item.fade_in.enabled
-
-                        if has_fade_in:
+                        if has_crossfade(item, next_item):
                             # The actual overlap fixes the edit geometry.
                             crossfade_duration = item_end - next_item.position
                             if location and not math.isclose(crossfade_duration, crossfade_length, abs_tol=1e-9):

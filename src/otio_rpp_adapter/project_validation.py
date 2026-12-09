@@ -77,7 +77,11 @@ def _validate_item(item, location):
         if not isinstance(source, Element) or not source.attrib:
             raise ValueError(f"{location}: expected a SOURCE block with a type")
         source_type = source.attrib[0]
-        if source_type != "EMPTY" and not MEDIA_TYPES_CONFIG.is_media(source_type):
+        if source_type.upper() == "RPP_PROJECT":
+            path = get_value(source, "FILE")
+            reference = f"REAPER subproject {path!r}" if path else "REAPER subproject with no FILE"
+            warn_loss(location, f"{reference} (SOURCE RPP_PROJECT) is kept as a missing-media clip")
+        elif source_type != "EMPTY" and not MEDIA_TYPES_CONFIG.is_media(source_type):
             warn_loss(location, f"SOURCE {source_type!r} is exported to OTIO as a missing reference")
         elif source_type != "EMPTY" and not get_value(source, "FILE"):
             warn_loss(location, f"SOURCE {source_type!r} has no FILE mapping; using a missing reference")

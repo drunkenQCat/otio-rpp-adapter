@@ -99,14 +99,34 @@ data. Unchanged companions from a REAPER import become a single physical track.
 The native codec can parse unknown blocks and preserve pipe-prefixed text in its
 private tree. Conversion through OTIO emits a located `RPPConversionWarning`
 for omitted data such as automation, FX, MIDI event data, alternate takes and
-routing. A simple nested parallel stack is flattened into project tracks.
-Unsupported nested items within a track become gaps of the same duration.
+routing. A simple nested parallel OTIO stack is flattened into project tracks.
+Unsupported OTIO compositions within a track become gaps of the same duration.
 Asymmetric dissolves use the shorter handle on both sides, preserving the edit
 point. A dissolve with no usable overlap becomes a hard cut.
 
+On RPP import, items on the same track are processed by start time. Items
+with the same start time use their order in the file. When the overlap cannot
+be represented as a two-item crossfade, earlier items own the time they
+already occupy. A later item contributes only its uncovered tail. The
+adapter preserves the tail's original end and advances its source offset by
+the trimmed duration at unit playback speed. Fully covered items are omitted.
+Each crop or omission emits a warning with the original track and item
+location. Mappable crossfades are retained, and a later crossfade that
+conflicts with an earlier one falls back to ordinary overlap handling. This
+rule approximates a single editorial track. It loses the covered portion and
+does not reproduce REAPER's overlapping playback, item layering or original
+fade curves over a trimmed edge.
+
+A REAPER subproject media item is distinct from a nested OTIO composition.
+REAPER saves it as a `SOURCE RPP_PROJECT` block with a `FILE` path to the
+child project. The adapter keeps the parent item's timing as an OTIO clip
+with a MissingReference and warns with the child path when available.
+It does not open the child project or its rendered proxy. Exporting that
+placeholder back to RPP creates an empty source.
+
 The adapter raises a located `ValueError` for source timing it cannot map
 reliably, including retimed clips or tracks, trimmed tracks, invalid item
-timing, and overlaps in RPP without a representable crossfade. REAPER
+timing and unsupported time maps. REAPER
 `LENGTH` is the item duration on the project timeline, while `SOFFS` is a
 source-media offset. OTIO `LinearTimeWarp.time_scalar` changes playback speed
 without modifying the item's reported duration. Mapping both clocks and

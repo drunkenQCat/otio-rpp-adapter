@@ -227,11 +227,125 @@ def test_unknown_rpp_fields_warn_and_keep_valid_media():
     assert next(iter(timeline.find_clips())).media_reference.target_url == "clip.mov"
 
 
-def test_overlaps_without_fade_do_not_shift_a_clip_silently():
-    project = ("<REAPER_PROJECT\n<TRACK\nNAME Picture\n<ITEM\nNAME A\n"
-               "POSITION 0\nLENGTH 2\n>\n<ITEM\nNAME B\nPOSITION 1\nLENGTH 2\n>\n>\n>")
-    with pytest.raises(ValueError, match="ITEM 'B'.*overlaps"):
-        read(project)
+def _rpp_items(*items):
+    rows = ["<REAPER_PROJECT", "<TRACK", "NAME Picture"]
+    for name, position, length, offset, *fields in items:
+        rows.extend(("<ITEM", f"NAME {name}", f"POSITION {position}", f"LENGTH {length}",
+                     f"SOFFS {offset}", *fields, ">"))
+    return "\n".join([*rows, ">", ">"])
+
+
+def _clip_ranges(track):
+    return [
+        (clip.name, clip.range_in_parent().start_time.to_seconds(), clip.duration().to_seconds(),
+         clip.source_range.start_time.to_seconds())
+        for clip in track
+        if isinstance(clip, otio.schema.Clip)
+    ]
+
+
+def test_overlap_crops_visible_tail_and_leaves_following_gap(tmp_path):
+    project = _rpp_items(("A", 0, 4, 0), ("B", 2, 5, 10), ("C", 9, 1, 2))
+    path = tmp_path / "overlap.rpp"
+    path.write_text(project, encoding="utf-8")
+    with pytest.warns(RPPConversionWarning, match=r"overlap.rpp/TRACK\[1\].*ITEM\[2\] 'B'.*cropped 2s") as diagnostics:
+        timeline = otio.adapters.read_from_file(str(path))
+    assert len(diagnostics) == 1
+    for track in timeline.tracks:
+        assert _clip_ranges(track) == [("A", 0, 4, 0), ("B", 4, 3, 12), ("C", 9, 1, 2)]
+        assert isinstance(track[2], otio.schema.Gap)
+        assert track[2].range_in_parent() == time_range(168, 48)
+
+
+def test_multiple_overlaps_respect_file_order_for_equal_start_times():
+    project = _rpp_items(("Covered", 2, 1, 0), ("First", 0, 5, 3),
+                         ("SameStart", 0, 6, 10), ("Tail", 4, 5, 20))
+    with pytest.warns(RPPConversionWarning) as diagnostics:
+        timeline = read(project)
+    messages = [str(warning.message) for warning in diagnostics]
+    assert len(messages) == 3
+    assert any("ITEM[1] 'Covered': omitted" in message for message in messages)
+    assert any("ITEM[3] 'SameStart': cropped 5s" in message for message in messages)
+    assert any("ITEM[4] 'Tail': cropped 2s" in message for message in messages)
+    assert _clip_ranges(timeline.tracks[0]) == [
+        ("First", 0, 5, 3), ("SameStart", 5, 1, 15), ("Tail", 6, 3, 22)
+    ]
+
+
+@pytest.mark.parametrize("duration,remaining", [(1, 0), (3, 1)])
+def test_crop_does_not_replay_hidden_fade_in(duration, remaining):
+    project = _rpp_items(("A", 0, 4, 0), ("B", 2, 5, 10, f"FADEIN 0 {duration} 0 0 0 0 0"))
+    with pytest.warns(RPPConversionWarning, match="cropped 2s"):
+        timeline = read(project)
+    fade = timeline.tracks[0][1].metadata["RPP_OTIO"]["FadeIn"]
+    assert fade["fade_length"] == remaining
+    assert fade["enabled"] == (remaining > 0)
+
+
+_FADE_IN = "FADEIN 0 0 1 0 0 0 0"
+_FADE_OUT = "FADEOUT 0 0 1 0 0 0 0"
+
+
+def test_ordinary_overlap_keeps_dissolves_on_both_sides_of_the_crop():
+    project = _rpp_items(("A", 0, 4, 10, _FADE_OUT), ("B", 3, 4, 20, _FADE_IN),
+                         ("C", 5, 4, 30, _FADE_OUT), ("D", 8, 3, 40, _FADE_IN))
+    with pytest.warns(RPPConversionWarning, match=r"ITEM\[3\] 'C': cropped 2s"):
+        timeline = read(project)
+    for track in timeline.tracks:
+        assert [type(item).__name__ for item in track] == [
+            "Clip", "Transition", "Clip", "Clip", "Transition", "Clip"
+        ]
+        assert track[1].range_in_parent() == time_range(72, 24)
+        assert track[4].range_in_parent() == time_range(192, 24)
+        assert _clip_ranges(track) == [
+            ("A", 0, 3.5, 10), ("B", 3.5, 3.5, 20.5), ("C", 7, 1.5, 32), ("D", 8.5, 2.5, 40.5)
+        ]
+
+
+def test_covered_item_does_not_take_a_crossfade_from_the_next_visible_item():
+    project = _rpp_items(("A", 0, 4, 0, _FADE_OUT), ("Hidden", 1, 0.5, 0, _FADE_IN),
+                         ("B", 3, 4, 10, _FADE_IN))
+    with pytest.warns(RPPConversionWarning, match=r"ITEM\[2\] 'Hidden': omitted"):
+        timeline = read(project)
+    track = timeline.tracks[0]
+    assert isinstance(track[1], otio.schema.Transition)
+    assert track[1].range_in_parent() == time_range(72, 24)
+    assert _clip_ranges(track) == [("A", 0, 3.5, 0), ("B", 3.5, 3.5, 10.5)]
+
+
+@pytest.mark.parametrize("length,visible_tail", [(1, False), (4.5, True)])
+def test_overlapping_dissolves_keep_first_and_degrade_to_trim_or_omission(length, visible_tail):
+    project = _rpp_items(("A", 0, 4, 0, _FADE_OUT),
+                         ("B", 3, 4, 0, _FADE_IN, _FADE_OUT),
+                         ("C", 3.5, length, 10, _FADE_IN))
+    expected = "cropped 3.5s" if visible_tail else "omitted"
+    with pytest.warns(RPPConversionWarning, match=rf"ITEM\[3\] 'C': {expected}"):
+        timeline = read(project)
+    track = timeline.tracks[0]
+    assert [item.range_in_parent() for item in track if isinstance(item, otio.schema.Transition)] == [
+        time_range(72, 24)
+    ]
+    clips = [("A", 0, 3.5, 0), ("B", 3.5, 3.5, 0.5)]
+    if visible_tail:
+        clips.append(("C", 7, 1, 13.5))
+    assert _clip_ranges(track) == clips
+
+
+def test_subproject_source_keeps_missing_clip_without_opening_child(tmp_path):
+    child = tmp_path / "Child project.rpp"
+    child.write_text("intentionally invalid child project", encoding="utf-8")
+    project = tmp_path / "parent.rpp"
+    project.write_text(
+        _rpp_items(("Nested", 1.5, 2, 0.25, "<SOURCE RPP_PROJECT", 'FILE "Child project.rpp"', ">"),
+                   ("Next", 4, 1, 0)),
+        encoding="utf-8",
+    )
+    with pytest.warns(RPPConversionWarning, match=r"parent.rpp/TRACK\[1\].*ITEM\[1\].*Child project.rpp"):
+        timeline = otio.adapters.read_from_file(str(project))
+    track = timeline.tracks[0]
+    assert isinstance(track[1].media_reference, otio.schema.MissingReference)
+    assert track[1].metadata["RPP_OTIO"]["SourceType"] == "RPP_PROJECT"
+    assert _clip_ranges(track) == [("Nested", 1.5, 2, 0.25), ("Next", 4, 1, 0)]
 
 
 def test_clip_effect_and_markers_warn_with_location_and_keep_duration():

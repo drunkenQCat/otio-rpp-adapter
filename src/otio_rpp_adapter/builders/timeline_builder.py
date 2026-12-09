@@ -80,7 +80,9 @@ def create_timeline_from_project(
         else:
             timeline.tracks.append(convert_track(track_element, frame_rate, location=track_location))
         # Native REAPER projects use a paired audio track in the Resolve view.
-        audio_track = convert_track(track_element, frame_rate, is_audio_track=True, location=track_location)
+        # The editorial approximation is identical in both views. Report it
+        # once using the source track's location.
+        audio_track = convert_track(track_element, frame_rate, is_audio_track=True)
         audio_track.metadata["RPP_OTIO"]["Companion"] = True
         timeline.tracks.append(audio_track)
 
