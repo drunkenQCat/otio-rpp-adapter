@@ -164,12 +164,13 @@ def _track(*children):
 
 
 def _clip(name, start=48, length=48, effects=()):
-    return otio.schema.Clip(
+    clip = otio.schema.Clip(
         name=name,
         source_range=time_range(start, length),
         media_reference=otio.schema.ExternalReference(target_url="video.mov"),
-        effects=list(effects),
     )
+    clip.effects.extend(effect.deepcopy() for effect in effects)
+    return clip
 
 
 def test_asymmetric_crossfade_keeps_edit_and_shortens_overlap():

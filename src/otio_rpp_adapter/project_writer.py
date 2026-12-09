@@ -84,7 +84,7 @@ def _fade_parameters(clip, direction):
         return fields
     for effect in clip.effects:
         metadata = effect.metadata.get("Resolve_OTIO", {})
-        if effect.enabled and metadata.get("Fade" + direction + "Enabled"):
+        if getattr(effect, "enabled", True) and metadata.get("Fade" + direction + "Enabled"):
             shape = metadata.get("Fade" + direction + "Shape", "Linear")
             preset = next((key for key, name in FADE_SHAPE_MAP.items() if name == shape), 0)
             duration = _number(metadata["Fade" + direction + "Duration"], "fade length", True)
@@ -97,7 +97,7 @@ def _warn_unmapped(item, location):
         warn_loss(location, "markers are omitted")
     effects = []
     for effect in getattr(item, "effects", ()):
-        if not effect.enabled or isinstance(effect, otio.schema.TimeEffect):
+        if not getattr(effect, "enabled", True) or isinstance(effect, otio.schema.TimeEffect):
             continue
         resolve = effect.metadata.get("Resolve_OTIO", {})
         # The generated Resolve compatibility effects carry default parameters.
@@ -112,7 +112,10 @@ def _warn_unmapped(item, location):
 
 
 def _has_retime(item):
-    return any(effect.enabled and isinstance(effect, otio.schema.TimeEffect) for effect in item.effects)
+    return any(
+        isinstance(effect, otio.schema.TimeEffect) and getattr(effect, "enabled", True)
+        for effect in item.effects
+    )
 
 
 def _clip_item(clip, kind, position, location):
